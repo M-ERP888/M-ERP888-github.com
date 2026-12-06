@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-INFINITY Invoice Tracker — Sep 2026</title>
+<style>
+  :root{--navy:#1F3864;--gold:#C9A227;--bg:#f4f3ef;--line:#e2e0d8;--red:#C00000;--green:#1e7b34;--amber:#a15c00;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#222;font-size:13px}
+  header{background:var(--navy);color:#fff;padding:18px 24px 14px}
+  header h1{margin:0;font-size:18px;letter-spacing:.14em}
+  header p{margin:6px 0 0;opacity:.85;font-size:12px}
+  main{padding:16px 20px 40px}
+  .cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:10px 14px;min-width:160px}
+  .card .l{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.06em}
+  .card .v{font-size:20px;font-weight:700;margin-top:3px}
+  .card.red .v{color:var(--red)} .card.green .v{color:var(--green)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+  button, .filebtn{font:inherit;padding:7px 12px;background:var(--navy);color:#fff;border:0;cursor:pointer;border-radius:3px}
+  button.alt{background:#5c6570} button.warn{background:#8a3b2a}
+  input,select{font:inherit;padding:4px 6px;border:1px solid #ccc;border-radius:3px;background:#fff;width:100%}
+  input:focus,select:focus{outline:2px solid #d9c36a;border-color:var(--navy)}
+  .wrap{overflow:auto;background:#fff;border:1px solid var(--line);max-height:calc(100vh - 280px)}
+  table{border-collapse:collapse;min-width:1680px;width:100%}
+  th{background:var(--navy);color:#fff;padding:8px 6px;text-align:left;position:sticky;top:0;z-index:2;white-space:nowrap;font-size:11px;letter-spacing:.03em}
+  td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:hover td{background:#fbf8ee}
+  tr.paid td{background:#eef7ef} tr.partial td{background:#fff6e0} tr.dup td{outline:1px solid #e0b4a8}
+  .num input{text-align:right} .mono input{font-family:Menlo,Consolas,monospace;font-size:12px}
+  .calc{text-align:right;font-variant-numeric:tabular-nums;padding-right:8px;white-space:nowrap}
+  .out{font-weight:700;color:var(--red)} tr.paid .out{color:var(--green)}
+  .w-inv{width:108px}.w-date{width:132px}.w-client{width:210px}.w-site{width:240px}
+  .w-ref{width:120px}.w-sm{width:78px}.w-money{width:110px}.w-bank{width:150px}
+  .w-paid{width:92px}.w-note{width:220px}
+  tfoot td{font-weight:700;background:#f0f0f0;border-top:2px solid var(--navy);position:sticky;bottom:0}
+  .x{background:transparent;color:#a33;border:0;font-size:16px;padding:2px 8px;cursor:pointer}
+  .flags{margin-top:16px;background:#fff;border:1px solid var(--line);padding:14px 16px}
+  .flags h3{margin:0 0 8px;color:var(--navy);font-size:13px}
+  .flags li{margin:4px 0;line-height:1.45}
+  #msg{color:#555;font-size:12px}
+  .clients{margin-top:16px;background:#fff;border:1px solid var(--line)}
+  .clients h3{margin:0;padding:10px 12px;color:var(--navy);font-size:13px}
+  .clients table{min-width:0}
+  @media print{
+    .bar,.x,header p.noprint{display:none}
+    .wrap{max-height:none;overflow:visible}
+    body{background:#fff}
+    input,select{border:0;padding:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>M-INFINITY 888 · INVOICE TRACKER</h1>
+  <p>September 2026 pump invoices · edit any cell · totals recalculate · Build for Future</p>
+  <p class="noprint" id="sourceNote"></p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="l">Invoiced (inc GST)</div><div class="v" id="cTotal">$0.00</div></div>
+    <div class="card green"><div class="l">Received</div><div class="v" id="cRecv">$0.00</div></div>
+    <div class="card red"><div class="l">Outstanding</div><div class="v" id="cOut">$0.00</div></div>
+    <div class="card"><div class="l">Paid / Invoices</div><div class="v" id="cCount">0 / 0</div></div>
+    <div class="card"><div class="l">GST rate</div><div class="v"><input id="gstRate" type="number" step="0.01" value="10" style="width:72px;font-size:18px;font-weight:700"> %</div></div>
+  </div>
+  <div class="bar">
+    <button type="button" onclick="addRow()">+ Add invoice</button>
+    <button type="button" class="alt" onclick="save(true)">Save in this browser</button>
+    <button type="button" class="alt" onclick="exportCSV()">Export CSV</button>
+    <button type="button" class="alt" onclick="downloadJSON()">Download backup</button>
+    <label class="filebtn">Load backup<input id="file" type="file" accept="application/json,.json" hidden onchange="loadFile(this)"></label>
+    <button type="button" class="warn" onclick="resetSeed()">Reset to spreadsheet</button>
+    <button type="button" class="alt" onclick="window.print()">Print</button>
+    <span id="msg"></span>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Inv No.</th><th>Date</th><th>Client</th><th>Site</th><th>Job Ref</th>
+          <th>Hrs</th><th>m³</th><th>Travel</th><th>Ex GST</th><th>GST</th><th>Total</th>
+          <th>Bank on invoice</th><th>Paid?</th><th>Paid date</th><th>Received</th><th>Outstanding</th><th>Notes</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="body"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="8" id="footLabel">TOTAL</td>
+          <td class="calc" id="fEx"></td>
+          <td class="calc" id="fGst"></td>
+          <td class="calc" id="fTot"></td>
+          <td colspan="3"></td>
+          <td class="calc" id="fRecv"></td>
+          <td class="calc" id="fOut"></td>
+          <td colspan="2"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="clients">
+    <h3>By client</h3>
+    <table>
+      <thead><tr><th>Client</th><th>Invoices</th><th>Total inc GST</th><th>Received</th><th>Outstanding</th></tr></thead>
+      <tbody id="byClient"></tbody>
+    </table>
+  </div>
+
+  <div class="flags">
+    <h3>What changed from the spreadsheet</h3>
+    <ul>
+      <li>The Excel file listed <b>INV-3052</b>, <b>INV-3054</b> and <b>INV-3063</b> twice. This tracker keeps one of each so the money is not counted twice. Use + Add invoice if a second invoice is real.</li>
+      <li><b>INV-3052</b> is marked Paid and $1,842.50 received. The spreadsheet still showed that amount as outstanding. Here outstanding is Total minus Received, so it is $0. The chase-up note is kept — change Paid if the money did not arrive.</li>
+      <li><b>INV-3053</b> outstanding on the sheet was $2,617.95. Total inc GST is $2,617.45. The tracker uses $2,617.45.</li>
+      <li><b>INV-3063</b> had a blank Paid cell. It starts as No.</li>
+      <li>Sheet note, not an invoice: <b>15/09/2026 Pathway — 30 Ridgeview Pl, Woombye</b>.</li>
+      <li>With duplicates removed, invoiced is <b>$20,143.75</b>, received <b>$7,586.70</b>, outstanding <b>$12,557.05</b>. The sheet total of $25,219.15 included the repeated rows.</li>
+    </ul>
+  </div>
+</main>
+<script>
+const STORE = "minf_inv_tracker_sep2026_v2";
+const SEED = [
+  {inv:"INV-3052", date:"2026-08-28", client:"T&L Concrete Pumping", site:"61/65 Heritage Ave, Morayfield", ref:"", hrs:"5.5", m3:"45", travel:"1", ex:1675, bank:"064-473 1048 7644", paid:"Yes", paidDate:"2026-08-28", recv:1842.50, notes:"Send remaid payment nearly everyday. Last message gonna pay 30th sine then get nothing"},
+  {inv:"INV-3053", date:"2026-09-03", client:"Abbe (abbeforrester6@gmail.com)", site:"122 Peachester Rd, Beerwah", ref:"JP-2026-011", hrs:"7.45", m3:"75", travel:"1", ex:2379.50, bank:"067-873 2390 4364", paid:"No", paidDate:"", recv:0, notes:""},
+  {inv:"INV-3054", date:"2026-09-03", client:"T&L Concrete Pumping", site:"847 Old Gympie Rd, Peterson", ref:"JS-2109", hrs:"4", m3:"31", travel:"1.5", ex:1403, bank:"Aura Thai", paid:"Yes", paidDate:"2026-09-13", recv:1543.30, notes:""},
+  {inv:"INV-3055", date:"2026-09-04", client:"T&L Concrete Pumping", site:"Lot 7235-7242 Corymbia Cres, Banya", ref:"JS-2111", hrs:"4.5", m3:"12", travel:"1", ex:1266, bank:"Aura Thai", paid:"Yes", paidDate:"2026-09-13", recv:1392.60, notes:""},
+  {inv:"INV-3056", date:"2026-09-08", client:"T&L Concrete Pumping", site:"Heritage Lane, Gympie", ref:"JS-2112", hrs:"4", m3:"36", travel:"1", ex:1353, bank:"Aura Thai", paid:"Yes", paidDate:"2026-09-25", recv:1488.30, notes:""},
+  {inv:"INV-3057", date:"2026-09-09", client:"T&L Concrete Pumping", site:"1728-1726 Tender St, Morayfield", ref:"JP-2026-013", hrs:"min (2 loads)", m3:"", travel:"", ex:1200, bank:"Aura Thai", paid:"Yes", paidDate:"2026-09-25", recv:1320, notes:""},
+  {inv:"INV-3058", date:"2026-09-10", client:"T&L Concrete Pumping", site:"1727 Tender St, Morayfield", ref:"JP-2026-014", hrs:"min", m3:"73", travel:"", ex:1200, bank:"", paid:"No", paidDate:"", recv:0, notes:""},
+  {inv:"INV-3059", date:"2026-09-24", client:"T&L Concrete Pumping", site:"Kent St, Maryborough", ref:"JP-2026-015", hrs:"4", m3:"24.6", travel:"1.5", ex:1391.40, bank:"", paid:"No", paidDate:"", recv:0, notes:""},
+  {inv:"INV-3060", date:"2026-09-24", client:"T&L Concrete Pumping", site:"64 Sagebush St, Caboolture", ref:"JP-2026-016", hrs:"min", m3:"3.6", travel:"", ex:1200, bank:"", paid:"No", paidDate:"", recv:0, notes:""},
+  {inv:"INV-3061", date:"2026-09-24", client:"T&L Concrete Pumping", site:"418 Gregory Tce, Urraween", ref:"JP-2026-017", hrs:"5.5", m3:"63.4", travel:"2", ex:2160.60, bank:"", paid:"No", paidDate:"", recv:0, notes:""},
+  {inv:"INV-3062", date:"2026-09-25", client:"CoBia Concrete Pumping", site:"Ironwood St, Nirimba", ref:"JP-2026-018", hrs:"4.5", m3:"42", travel:"1", ex:1548, bank:"", paid:"No", paidDate:"", recv:0, notes:"Didn't send email because not have any contact"},
+  {inv:"INV-3063", date:"2026-09-29", client:"T&L Concrete Pumping", site:"7242 Corymbia Ave, Banya", ref:"JP-2026-019", hrs:"5", m3:"29", travel:"1", ex:1536, bank:"", paid:"No", paidDate:"", recv:0, notes:""}
+];
+
+const money = n => "$" + (Number(n) || 0).toLocaleString("en-AU", {minimumFractionDigits:2, maximumFractionDigits:2});
+const n = v => { const x = parseFloat(String(v).replace(/[^0-9.\-]/g, "")); return isNaN(x) ? 0 : x; };
+let rows = [];
+
+function blank(){
+  return {inv:"", date:"", client:"", site:"", ref:"", hrs:"", m3:"", travel:"", ex:0, bank:"", paid:"No", paidDate:"", recv:0, notes:""};
+}
+function field(cls, value, type){
+  const el = document.createElement(type === "select" ? "select" : "input");
+  el.className = cls;
+  if (type === "select") {
+    ["No","Yes","Partial"].forEach(opt => {
+      const o = document.createElement("option");
+      o.value = opt; o.textContent = opt;
+      if (opt === value) o.selected = true;
+      el.appendChild(o);
+    });
+  } else {
+    el.type = type || "text";
+    el.value = value == null ? "" : value;
+  }
+  el.addEventListener("input", onEdit);
+  el.addEventListener("change", onEdit);
+  return el;
+}
+function render(list){
+  rows = list.map(r => Object.assign(blank(), r));
+  const body = document.getElementById("body");
+  body.innerHTML = "";
+  rows.forEach((r, i) => body.appendChild(rowEl(r, i)));
+  calc();
+}
+function rowEl(r){
+  const tr = document.createElement("tr");
+  const cells = [
+    ["w-inv mono", r.inv, "text", "inv"],
+    ["w-date", r.date, "date", "date"],
+    ["w-client", r.client, "text", "client"],
+    ["w-site", r.site, "text", "site"],
+    ["w-ref mono", r.ref, "text", "ref"],
+    ["w-sm", r.hrs, "text", "hrs"],
+    ["w-sm num", r.m3, "text", "m3"],
+    ["w-sm num", r.travel, "text", "travel"],
+    ["w-money num", r.ex, "number", "ex"]
+  ];
+  cells.forEach(([cls, val, type, key]) => {
+    const td = document.createElement("td");
+    const input = field(cls, val, type);
+    input.dataset.k = key;
+    if (type === "number") { input.step = "0.01"; input.min = "0"; }
+    td.appendChild(input);
+    tr.appendChild(td);
+  });
+  const gst = document.createElement("td"); gst.className = "calc gst"; tr.appendChild(gst);
+  const tot = document.createElement("td"); tot.className = "calc tot"; tr.appendChild(tot);
+  const bank = document.createElement("td");
+  const bankIn = field("w-bank", r.bank, "text"); bankIn.dataset.k = "bank"; bank.appendChild(bankIn); tr.appendChild(bank);
+  const paid = document.createElement("td");
+  const paidIn = field("w-paid", r.paid || "No", "select"); paidIn.dataset.k = "paid"; paid.appendChild(paidIn); tr.appendChild(paid);
+  const pd = document.createElement("td");
+  const pdIn = field("w-date", r.paidDate, "date"); pdIn.dataset.k = "paidDate"; pd.appendChild(pdIn); tr.appendChild(pd);
+  const recv = document.createElement("td");
+  const recvIn = field("w-money num", r.recv, "number"); recvIn.dataset.k = "recv"; recvIn.step = "0.01"; recv.appendChild(recvIn); tr.appendChild(recv);
+  const out = document.createElement("td"); out.className = "calc out"; tr.appendChild(out);
+  const notes = document.createElement("td");
+  const notesIn = field("w-note", r.notes, "text"); notesIn.dataset.k = "notes"; notes.appendChild(notesIn); tr.appendChild(notes);
+  const del = document.createElement("td");
+  const btn = document.createElement("button");
+  btn.className = "x"; btn.type = "button"; btn.textContent = "×"; btn.title = "Remove row";
+  btn.onclick = () => { tr.remove(); calc(); };
+  del.appendChild(btn); tr.appendChild(del);
+  paidIn.addEventListener("change", () => {
+    if (paidIn.value === "Yes" && n(recvIn.value) === 0) recvIn.value = (n(tr.querySelector('[data-k="ex"]').value) * (1 + rate())).toFixed(2);
+    if (paidIn.value === "No") recvIn.value = "0";
+    calc();
+  });
+  return tr;
+}
+function rate(){ return (n(document.getElementById("gstRate").value) || 0) / 100; }
+function readRow(tr){
+  const o = {};
+  tr.querySelectorAll("[data-k]").forEach(el => o[el.dataset.k] = el.value);
+  o.ex = n(o.ex); o.recv = n(o.recv);
+  return o;
+}
+function calc(){
+  const gstR = rate();
+  const trs = [...document.querySelectorAll("#body tr")];
+  const seen = {};
+  let exS=0, gstS=0, totS=0, recvS=0, outS=0, paidN=0;
+  const clients = {};
+  trs.forEach(tr => {
+    const r = readRow(tr);
+    const gst = Math.round(r.ex * gstR * 100) / 100;
+    const total = Math.round((r.ex + gst) * 100) / 100;
+    let recv = r.recv;
+    if (r.paid === "Yes" && recv === 0) recv = total;
+    const out = Math.round((total - recv) * 100) / 100;
+    tr.querySelector(".gst").textContent = money(gst);
+    tr.querySelector(".tot").textContent = money(total);
+    tr.querySelector(".out").textContent = money(out);
+    tr.classList.toggle("paid", r.paid === "Yes");
+    tr.classList.toggle("partial", r.paid === "Partial");
+    const key = (r.inv || "").trim();
+    if (key) { seen[key] = (seen[key] || 0) + 1; }
+    tr.classList.toggle("dup", key && seen[key] > 1);
+    exS += r.ex; gstS += gst; totS += total; recvS += recv; outS += out;
+    if (r.paid === "Yes") paidN++;
+    const client = r.client || "(no client)";
+    if (!clients[client]) clients[client] = {n:0, tot:0, recv:0, out:0};
+    clients[client].n++; clients[client].tot += total; clients[client].recv += recv; clients[client].out += out;
+  });
+  document.querySelectorAll("#body tr").forEach(tr => {
+    const key = (tr.querySelector('[data-k="inv"]').value || "").trim();
+    tr.classList.toggle("dup", key && seen[key] > 1);
+  });
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set("cTotal", money(totS));
+  set("cRecv", money(recvS));
+  set("cOut", money(outS));
+  set("cCount", paidN + " / " + trs.length);
+  set("fEx", money(exS));
+  set("fGst", money(gstS));
+  set("fTot", money(totS));
+  set("fRecv", money(recvS));
+  set("fOut", money(outS));
+  set("footLabel", "TOTAL — " + trs.length + " invoices");
+  const bc = document.getElementById("byClient");
+  bc.innerHTML = "";
+  Object.keys(clients).sort().forEach(name => {
+    const c = clients[name];
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + name.replace(/</g,"&lt;") + "</td><td>" + c.n + "</td><td class='calc'>" + money(c.tot) + "</td><td class='calc'>" + money(c.recv) + "</td><td class='calc'>" + money(c.out) + "</td>";
+    bc.appendChild(tr);
+  });
+}
+function snapshot(){
+  return {
+    gstRate: document.getElementById("gstRate").value,
+    savedAt: new Date().toISOString(),
+    rows: [...document.querySelectorAll("#body tr")].map(readRow)
+  };
+}
+function save(show){
+  localStorage.setItem(STORE, JSON.stringify(snapshot()));
+  if (show) document.getElementById("msg").textContent = "Saved in this browser · " + new Date().toLocaleTimeString();
+  document.getElementById("sourceNote").textContent = "Edits are stored in this browser. Download a backup if you want a file copy.";
+}
+let timer;
+function onEdit(){ calc(); clearTimeout(timer); timer = setTimeout(() => save(false), 400); }
+function addRow(){
+  document.getElementById("body").appendChild(rowEl(blank()));
+  calc();
+  const last = document.querySelector("#body tr:last-child input");
+  if (last) last.focus();
+}
+function exportCSV(){
+  const head = ["Inv","Date","Client","Site","Job Ref","Hrs","m3","Travel","Ex GST","GST","Total","Bank","Paid","Paid date","Received","Outstanding","Notes"];
+  const lines = [head.join(",")];
+  document.querySelectorAll("#body tr").forEach(tr => {
+    const r = readRow(tr);
+    const gst = Math.round(r.ex * rate() * 100) / 100;
+    const total = Math.round((r.ex + gst) * 100) / 100;
+    const vals = [r.inv, r.date, r.client, r.site, r.ref, r.hrs, r.m3, r.travel, r.ex.toFixed(2), gst.toFixed(2), total.toFixed(2), r.bank, r.paid, r.paidDate, r.recv.toFixed(2), (total - r.recv).toFixed(2), r.notes];
+    lines.push(vals.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(","));
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
+  a.download = "M-INFINITY_Invoice_Tracker_Sep2026.csv";
+  a.click();
+}
+function downloadJSON(){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot(), null, 2)], {type:"application/json"}));
+  a.download = "M-INFINITY_Invoice_Tracker_Sep2026.json";
+  a.click();
+}
+function loadFile(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data.rows)) throw new Error("no rows");
+      if (data.gstRate != null) document.getElementById("gstRate").value = data.gstRate;
+      render(data.rows);
+      save(false);
+      document.getElementById("msg").textContent = "Loaded " + file.name;
+    } catch (e) {
+      document.getElementById("msg").textContent = "That file is not a tracker backup.";
+    }
+  };
+  reader.readAsText(file);
+  input.value = "";
+}
+function resetSeed(){
+  if (!confirm("Replace the table with the September spreadsheet, without the duplicate rows?")) return;
+  localStorage.removeItem(STORE);
+  document.getElementById("gstRate").value = "10";
+  render(SEED);
+  document.getElementById("msg").textContent = "Reset to the spreadsheet.";
+  document.getElementById("sourceNote").textContent = "Loaded from M-INFINITY_Invoice_Tracker_Sep2026.xlsx · duplicate invoice rows removed.";
+}
+document.getElementById("gstRate").addEventListener("input", onEdit);
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+  if (saved && Array.isArray(saved.rows)) {
+    if (saved.gstRate != null) document.getElementById("gstRate").value = saved.gstRate;
+    render(saved.rows);
+    document.getElementById("sourceNote").textContent = "Showing edits saved in this browser" + (saved.savedAt ? " · " + saved.savedAt.slice(0, 16).replace("T", " ") : "") + ". Reset to spreadsheet restores the original.";
+  } else {
+    render(SEED);
+    document.getElementById("sourceNote").textContent = "Loaded from M-INFINITY_Invoice_Tracker_Sep2026.xlsx · duplicate invoice rows removed.";
+  }
+} catch (e) {
+  render(SEED);
+}
+</script>
+</body>
+</html>

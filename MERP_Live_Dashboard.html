@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERP Command Center — MINFINITY 888</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --midnight: #12192B;
+      --navy: #1B2C45;
+      --tide: #2E7B8C;
+      --mist: #7EA8B4;
+      --shell: #C8A87A;
+      --sunset: #A8522A;
+      --fog: #EDEBE5;
+      --cream: #F8F5EF;
+      --white: #FFFFFF;
+      --green: #2E8555;
+      --green-soft: #E5F4EC;
+      --amber: #B86B14;
+      --amber-soft: #FDF2E3;
+      --red: #C84B31;
+      --red-soft: #FCECE8;
+      --blue-soft: #E6EEF4;
+      --blue-text: #3A5A70;
+      --border: #DFDCD4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--cream);
+      color: var(--midnight);
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* THAI COMPANION GUIDE BANNER (Hidden by default when toggled off, and NEVER printed) */
+    .th-guide {
+      display: none;
+      background: #FFFDF7;
+      border: 1px dashed var(--shell);
+      border-left: 4px solid var(--shell);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 4px;
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      font-size: 12.5px;
+      color: #3D3526;
+      line-height: 1.5;
+    }
+    body.show-th .th-guide { display: block; }
+    .th-guide strong { color: var(--sunset); }
+
+    /* ============================
+       COMPACT HERO HEADER
+    ============================ */
+    .hero-banner {
+      background: var(--midnight);
+      color: var(--white);
+      border-bottom: 2px solid var(--shell);
+    }
+
+    .hero-top {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-top: 2px;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .top-link:hover { opacity: 0.9; }
+    .top-link.hub { background: var(--tide); color: var(--white); border: 1px solid var(--tide); }
+    .top-link.qa { background: rgba(200,168,122,0.14); color: var(--shell); border: 1px solid var(--shell); }
+    .top-link.th-btn {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    body.show-th .top-link.th-btn {
+      background: var(--shell);
+      color: var(--midnight);
+      border-color: var(--shell);
+      font-weight: 600;
+    }
+
+    /* 4-Column Compact KPI Strip */
+    .hero-kpis {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 12px 24px 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    @media (max-width: 860px) { .hero-kpis { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .hero-kpis { grid-template-columns: 1fr; } }
+
+    .hkpi {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 3px solid var(--tide);
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+    .hkpi:nth-child(2) { border-left-color: var(--shell); }
+    .hkpi:nth-child(3) { border-left-color: var(--sunset); }
+    .hkpi:nth-child(4) { border-left-color: var(--green); }
+
+    .hkpi-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 3px;
+    }
+    .hkpi-val {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .hkpi-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      margin-top: 3px;
+      color: var(--mist);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Navigation Tabs */
+    .hero-tabs-wrap {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    @media (max-width: 760px) { .hero-tabs-wrap { grid-template-columns: repeat(2, 1fr); } }
+
+    .tab-btn {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 500;
+      font-size: 12.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 12px 12px 10px;
+      border: none;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.75);
+      transition: all 0.15s;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.15); color: var(--white); }
+    .tab-btn.active {
+      background: var(--cream);
+      color: var(--midnight);
+      font-weight: 700;
+    }
+
+    /* ============================
+       MAIN CONTAINER & CARDS
+    ============================ */
+    .main-container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 22px 24px 60px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--midnight);
+    }
+
+    .page-source {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--tide);
+    }
+
+    .page-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-outline, .btn-tide, .btn-sunset {
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-outline { background: var(--white); border: 1px solid var(--border); color: var(--midnight); }
+    .btn-outline:hover { background: var(--fog); }
+    .btn-outline.active-filter { background: var(--midnight); color: var(--white); border-color: var(--midnight); }
+    .btn-tide { background: var(--tide); border: 1px solid var(--tide); color: var(--white); }
+    .btn-sunset { background: var(--sunset); border: 1px solid var(--sunset); color: var(--white); }
+
+    .panel-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+
+    .panel-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--tide);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--fog);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Sub-KPI Grid */
+    .sub-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .sub-kpi-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 860px) { .sub-kpi-row, .sub-kpi-row.cols-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .sub-kpi-row, .sub-kpi-row.cols-3 { grid-template-columns: 1fr; } }
+
+    .sub-kpi-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 5px;
+      border-top: 3px solid var(--midnight);
+    }
+    .sub-kpi-box.tide { border-top-color: var(--tide); }
+    .sub-kpi-box.green { border-top-color: var(--green); }
+    .sub-kpi-box.red { border-top-color: var(--sunset); }
+    .sub-kpi-box.shell { border-top-color: var(--shell); }
+
+    .sub-kpi-lbl {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .sub-kpi-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--midnight);
+      line-height: 1.1;
+    }
+    .sub-kpi-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      margin-top: 3px;
+      color: #666;
+    }
+    .sub-kpi-note.green { color: var(--green); }
+    .sub-kpi-note.orange { color: var(--amber); }
+    .sub-kpi-note.red { color: var(--sunset); }
+
+    /* Compact 3x2 Workflow Grid */
+    .workflow-pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .workflow-pipeline { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .workflow-pipeline { grid-template-columns: 1fr; } }
+
+    .wf-step {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--midnight);
+      border-radius: 5px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wf-step.done-step { border-left-color: var(--green); }
+    .wf-step.active-step { border-left-color: var(--tide); background: #F4F9FA; }
+
+    .wf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .wf-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--midnight);
+    }
+    .wf-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: var(--tide);
+      background: rgba(46,123,140,0.1);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .wf-desc {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.4;
+    }
+    .wf-io {
+      background: var(--fog);
+      padding: 5px 8px;
+      border-radius: 3px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      color: var(--midnight);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* Responsive Table Wrapper */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .m-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .m-table thead tr {
+      background: var(--midnight);
+      color: var(--white);
+    }
+    .m-table th {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 9px 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .m-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--fog);
+      vertical-align: middle;
+    }
+    .m-table tr:nth-child(even) td { background: rgba(248,245,239,0.45); }
+    .m-table .r { text-align: right; font-family: 'DM Mono', monospace; white-space: nowrap; }
+    .m-table .mono { font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+    .m-table tfoot tr { background: var(--midnight); color: var(--white); }
+    .m-table tfoot td {
+      padding: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: none;
+    }
+    .m-table tfoot td.total-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--shell);
+      text-align: right;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-sched { background: var(--blue-soft); color: var(--blue-text); }
+
+    /* Compact Invoice Tracker Table */
+    .tracker-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .tracker-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .tracker-table thead tr { background: var(--midnight); color: var(--white); }
+    .tracker-table th {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 8px 6px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .tracker-table td {
+      padding: 5px 5px;
+      border-bottom: 1px solid var(--fog);
+      vertical-align: middle;
+    }
+    .tracker-table tr.paid td { background: rgba(229, 244, 236, 0.55); }
+    .tracker-table tr.partial td { background: rgba(253, 242, 227, 0.65); }
+    .tracker-table tr.dup td { outline: 1px solid var(--sunset); }
+    .tracker-table input, .tracker-table select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--midnight);
+      padding: 5px 6px;
+      border: 1px solid rgba(18,25,43,0.15);
+      background: var(--white);
+      border-radius: 3px;
+    }
+    .tracker-table .inv-key-in {
+      font-family: 'DM Mono', monospace;
+      font-weight: 600;
+      background: var(--cream);
+      min-width: 105px;
+    }
+    .tracker-table .mono-in { font-family: 'DM Mono', monospace; min-width: 85px; }
+    .tracker-table .num-in { font-family: 'DM Mono', monospace; text-align: right; min-width: 72px; }
+    .tracker-table .calc-cell {
+      font-family: 'DM Mono', monospace;
+      font-size: 11.5px;
+      text-align: right;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+    .tracker-table .out-cell { font-weight: 600; color: var(--sunset); }
+    .tracker-table tr.paid .out-cell { color: var(--green); }
+    .tracker-table tfoot tr { background: var(--midnight); color: var(--white); }
+    .tracker-table tfoot td {
+      padding: 9px 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--sunset);
+      font-size: 15px;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .doc-pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px) { .doc-pack-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .doc-pack-grid { grid-template-columns: 1fr; } }
+
+    .doc-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--midnight);
+      border-radius: 5px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .doc-card.tide { border-top-color: var(--tide); }
+    .doc-card.shell { border-top-color: var(--shell); }
+    .doc-card.sunset { border-top-color: var(--sunset); }
+    .doc-card h3 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--midnight);
+    }
+    .doc-card p { font-size: 12.5px; color: #555; line-height: 1.4; }
+
+    .doc-footer {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #777;
+    }
+
+    @media print {
+      .th-guide, .th-btn, .hero-links, .page-actions { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== COMPACT HERO BANNER (100% OFFICIAL ENGLISH) ===== -->
+  <header class="hero-banner">
+    <div class="hero-top">
+      <div class="brand-lockup">
+        <svg width="34" height="28" viewBox="0 0 90 75" fill="none">
+          <polyline points="4,10 26,37 4,64" stroke="white" stroke-width="2" fill="none"/>
+          <polyline points="13,10 35,37 13,64" stroke="white" stroke-width="2" fill="none"/>
+          <rect x="46" y="10" width="40" height="54" stroke="white" stroke-width="2" fill="none"/>
+          <line x1="46" y1="10" x2="72" y2="37" stroke="white" stroke-width="2"/>
+          <line x1="46" y1="64" x2="72" y2="37" stroke="white" stroke-width="2"/>
+        </svg>
+        <div>
+          <div class="brand-title">MINFINITY 888 — COMMAND CENTER</div>
+          <div class="brand-sub">ABN 13 681 609 192 · QBCC 728980 · Executive &amp; Accounting Control</div>
+        </div>
+      </div>
+
+      <div class="hero-links">
+        <button type="button" class="top-link th-btn" onclick="toggleThaiGuide()" id="btn-th-toggle">🇹🇭 คู่มือไทย: ปิดอยู่ (คลิกเพื่อดูคำอธิบาย)</button>
+        <a href="M-INFINITY_Field_Defender.html" class="top-link qa">🛡️ Field Defender (QA/ITP)</a>
+        <a href="M-INFINITY Job File.html" class="top-link qa">📁 Master Job File</a>
+        <a href="M-INFINITY_Hub.html" class="top-link hub">⚡ M-INFINITY Hub →</a>
+      </div>
+    </div>
+
+    <!-- 4 Top KPIs -->
+    <div class="hero-kpis">
+      <div class="hkpi">
+        <div class="hkpi-label">Jobs Active</div>
+        <div class="hkpi-val">5</div>
+        <div class="hkpi-sub">Includes JP-2026-022 Scott</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-label">PO 250 Pipeline</div>
+        <div class="hkpi-val">12 Lots</div>
+        <div class="hkpi-sub">Warner &amp; Lilywood Scheduled</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-label">Combined A/R Outstanding</div>
+        <div class="hkpi-val" id="hero-ar-total">$99,676</div>
+        <div class="hkpi-sub" id="hero-ar-sub">Commercial + Pump + QBO</div>
+      </div>
+      <div class="hkpi">
+        <div class="hkpi-label">Net Margin YTD</div>
+        <div class="hkpi-val">15.0%</div>
+        <div class="hkpi-sub">FY2025 Actual (31.6% GP)</div>
+      </div>
+    </div>
+
+    <!-- 4 Clean Navigation Tabs -->
+    <div class="hero-tabs-wrap">
+      <button class="tab-btn active" onclick="switchTab('workflow', this)">01 · 1-Day Job Flow &amp; Quote</button>
+      <button class="tab-btn" onclick="switchTab('jobs', this)">02 · Active Jobs &amp; Pipeline</button>
+      <button class="tab-btn" onclick="switchTab('invoices', this)">03 · Invoice &amp; A/R Tracker</button>
+      <button class="tab-btn" onclick="switchTab('pnl', this)">04 · P&amp;L &amp; Document Pack</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTAINER ===== -->
+  <main class="main-container">
+
+    <!-- ==========================================
+         TAB 01: M-OFFICE 1-DAY WORKFLOW
+    =========================================== -->
+    <section id="tab-workflow" class="tab-panel active">
+      <div class="th-guide">
+        <strong>🇹🇭 คู่มือการใช้งาน (Tab 01 — ขั้นตอนจบงานใน 1 วัน):</strong> หน้านี้แสดงลำดับงานมาตรฐาน 6 ขั้นตอนตั้งแต่รับแบบ ถอดราคา ตรวจ ITP หน้างาน จนถึงวางบิลและรับเงิน (ตัวหน้าเว็บและเวลาสั่งพิมพ์เป็นภาษาอังกฤษล้วนเพื่อส่งให้ Builder/ลูกค้าออสเตรเลียได้ทันที)
+      </div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">M-Office 1-Day Job Process &amp; Take-Off</h1>
+          <div class="page-source">Active Case Study: JP-2026-022 · Client: Scott Young · 81 Oatlands Ct, Wights Mountain QLD</div>
+        </div>
+        <div class="page-actions">
+          <a class="btn-outline" href="Q-2026-022_Scott_WightsMountain.html" target="_blank">📄 Open Quote Q-2026-022</a>
+          <a class="btn-tide" href="M-INFINITY_Field_Defender.html">🛡️ Open Field Defender (QA/ITP) →</a>
+        </div>
+      </div>
+
+      <!-- 3x2 Clean Workflow Grid -->
+      <div class="workflow-pipeline">
+        <div class="wf-step done-step">
+          <div class="wf-head">
+            <span class="wf-title">1. Intake &amp; Plans</span>
+            <span class="wf-time">07:30 AM · DONE</span>
+          </div>
+          <p class="wf-desc">Receive engineering certification drawings and create job dossier in workspace.</p>
+          <div class="wf-io"><span>IN: Cert Plans (17p)</span><strong>OUT: JP-2026-022</strong></div>
+        </div>
+
+        <div class="wf-step active-step">
+          <div class="wf-head">
+            <span class="wf-title">2. Take-Off &amp; Quote</span>
+            <span class="wf-time">08:30 AM · ACTIVE</span>
+          </div>
+          <p class="wf-desc">Calculate 171.69 m² base slab (@ $64–$65/m²) + step-down rebates &amp; boom pump.</p>
+          <div class="wf-io"><span>IN: 171.69 m²</span><strong>OUT: $15,398 inc GST</strong></div>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-head">
+            <span class="wf-title">3. Gate §01–§03 Sign-Off</span>
+            <span class="wf-time">10:00 AM</span>
+          </div>
+          <p class="wf-desc">Client signs quote &amp; pays deposit. Complete Job Card, Scope &amp; QBCC/SWMS checks.</p>
+          <div class="wf-io"><span>IN: Signed Quote</span><strong>OUT: Crew Booked</strong></div>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-head">
+            <span class="wf-title">4. Pre-Pour ITP &amp; Pour</span>
+            <span class="wf-time">SITE DAY</span>
+          </div>
+          <p class="wf-desc">Complete Field Defender ITP checklist, lock Before/During/After photos &amp; Certifier Ref.</p>
+          <div class="wf-io"><span>IN: Certifier Approval</span><strong>OUT: Audit Trail PDF</strong></div>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-head">
+            <span class="wf-title">5. Handover &amp; Tax Invoice</span>
+            <span class="wf-time">03:30 PM</span>
+          </div>
+          <p class="wf-desc">Sign handover, issue official Tax Invoice, and log entry in Tab 03 Invoice Tracker.</p>
+          <div class="wf-io"><span>IN: Signed Handover</span><strong>OUT: INV-3070_Scott</strong></div>
+        </div>
+
+        <div class="wf-step">
+          <div class="wf-head">
+            <span class="wf-title">6. Receipt &amp; Cost Close-Out</span>
+            <span class="wf-time">04:30 PM</span>
+          </div>
+          <p class="wf-desc">Verify cleared bank funds, issue Official Receipt, and record actual job GP%.</p>
+          <div class="wf-io"><span>IN: Bank Credit</span><strong>OUT: Closed GP%</strong></div>
+        </div>
+      </div>
+
+      <!-- Summary Card for JP-2026-022 Scott Young -->
+      <div class="panel-card">
+        <div class="panel-tag">
+          <span>Engineering Take-Off &amp; Quote Summary — JP-2026-022 (Scott Young · Wights Mountain)</span>
+          <span class="badge badge-amber">Stage 2: Quote Q-2026-022 ($15,398.08 inc GST)</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="m-table">
+            <thead>
+              <tr>
+                <th>Quote Line Item / Slab Zone</th>
+                <th>Level / Spec</th>
+                <th class="r">Qty / Area</th>
+                <th class="r">Unit Rate (ex GST)</th>
+                <th class="r">Amount (ex GST)</th>
+                <th>Scope Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Zone 1 · Main Living &amp; Bed Slab</strong></td>
+                <td class="mono">FL +0</td>
+                <td class="r">100.04 m²</td>
+                <td class="r">$65.00 / m²</td>
+                <td class="r"><strong>$6,502.60</strong></td>
+                <td>Form, place reo &amp; pour main house slab</td>
+              </tr>
+              <tr>
+                <td><strong>2. Zone 2 · Outdoor Living / Entry</strong></td>
+                <td class="mono">FL +0</td>
+                <td class="r">27.40 m²</td>
+                <td class="r">$65.00 / m²</td>
+                <td class="r"><strong>$1,781.00</strong></td>
+                <td>Includes step-free entry ramp 1:10 max grade</td>
+              </tr>
+              <tr>
+                <td><strong>3. Zone 3 · Front Patio Slab</strong></td>
+                <td class="mono">FL -50mm</td>
+                <td class="r">44.25 m²</td>
+                <td class="r">$64.00 / m²</td>
+                <td class="r"><strong>$2,832.00</strong></td>
+                <td>External flatwork · Broom finish concrete</td>
+              </tr>
+              <tr>
+                <td><strong>4. Step-Downs &amp; Helicopter Trowel Finish</strong></td>
+                <td class="mono">-45/-50mm</td>
+                <td class="r">Item</td>
+                <td class="r">$1,432.65</td>
+                <td class="r"><strong>$1,432.65</strong></td>
+                <td>Wet area rebates ($480) + Burnished finish ($952.65)</td>
+              </tr>
+              <tr>
+                <td><strong>5. 28m Boom Pump Hire (M-INFINITY 888)</strong></td>
+                <td class="mono">1 Pour</td>
+                <td class="r">1 Day</td>
+                <td class="r">$1,450.00</td>
+                <td class="r"><strong>$1,450.00</strong></td>
+                <td>Boom pump setup, line &amp; washout</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Total Quote Package (Subtotal Ex GST: $13,998.25 · GST 10%: $1,399.83)</td>
+                <td class="total-val">$15,398.08</td>
+                <td>Inclusive of GST</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 02: ACTIVE JOBS & PIPELINE
+    =========================================== -->
+    <section id="tab-jobs" class="tab-panel">
+      <div class="th-guide">
+        <strong>🇹🇭 คู่มือการใช้งาน (Tab 02 — ตารางงานทั้งหมด):</strong> กดปุ่มกรองด้านขวาบนเพื่อดูเฉพาะงาน Commercial, งานโครงการ PO 250 Warner หรือ Lilywood ได้ทันที หากต้องการเพิ่มหรือแก้ไขงานใหม่ ให้กดปุ่มไปที่หน้า M-INFINITY Hub
+      </div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Active Jobs &amp; Estate Pipeline</h1>
+          <div class="page-source">Consolidated Work Orders · Commercial · PO 250 Warner · PO 260.4 Lilywood</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn-outline active-filter" onclick="filterJobs('all', this)">All Jobs (12)</button>
+          <button class="btn-outline" onclick="filterJobs('comm', this)">Commercial (2)</button>
+          <button class="btn-outline" onclick="filterJobs('po250', this)">PO 250 Warner (7)</button>
+          <button class="btn-outline" onclick="filterJobs('lily', this)">Lilywood &amp; Field (3)</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-tag">
+          <span>Master Work Order Schedule</span>
+          <a href="M-INFINITY_Hub.html" style="color:var(--tide); text-decoration:none;">+ Add / Edit Jobs in Hub →</a>
+        </div>
+        <div class="table-wrap">
+          <table class="m-table" id="all-jobs-table">
+            <thead>
+              <tr>
+                <th>Job / JS No.</th>
+                <th>PO / Ref</th>
+                <th>Site Address &amp; Scope</th>
+                <th>Crew Lead</th>
+                <th>Status</th>
+                <th class="r">Value (ex GST)</th>
+                <th class="r">GP %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-group="comm">
+                <td class="mono">JS-2089</td>
+                <td class="mono">Brooklyn Sq</td>
+                <td>150 Charlotte St, Brisbane (48m³ + 28m Pump)</td>
+                <td>Nick T.</td>
+                <td><span class="badge badge-green">In Progress</span></td>
+                <td class="r">$14,800</td>
+                <td class="r">34%</td>
+              </tr>
+              <tr data-group="lily">
+                <td class="mono">JP-2026-022</td>
+                <td class="mono">LARSSON</td>
+                <td>Lot 18, 81 Oatlands Ct, Wights Mountain (Scott — 171.7m²)</td>
+                <td>Mambo / Michael</td>
+                <td><span class="badge badge-amber">Stage 2 · Quote Issued</span></td>
+                <td class="r">$13,998</td>
+                <td class="r">35%</td>
+              </tr>
+              <tr data-group="lily">
+                <td class="mono">JS-2107</td>
+                <td class="mono">PO 260.4</td>
+                <td>Lot 6412, 20 Rosella Tce, Lilywood</td>
+                <td>Nick T.</td>
+                <td><span class="badge badge-green">Active</span></td>
+                <td class="r">$12,800</td>
+                <td class="r">34%</td>
+              </tr>
+              <tr data-group="lily">
+                <td class="mono">JS-2108</td>
+                <td class="mono">PO 260.4</td>
+                <td>Lot 6412, 20 Rosella Tce, Lilywood (Stage 2)</td>
+                <td>Mick R.</td>
+                <td><span class="badge badge-amber">Pending PO Confirm</span></td>
+                <td class="r">$9,450</td>
+                <td class="r">32%</td>
+              </tr>
+              <tr data-group="comm">
+                <td class="mono">JOB-2026-001</td>
+                <td class="mono">Q-0001+V01</td>
+                <td>30 Ridgeview Pl, Woombye (Patty Driveway &amp; Footing)</td>
+                <td>Mambo</td>
+                <td><span class="badge badge-green">Invoiced</span></td>
+                <td class="r">$31,250</td>
+                <td class="r">34%</td>
+              </tr>
+              <tr data-group="po250">
+                <td class="mono">JS-2095</td>
+                <td class="mono">250-01</td>
+                <td>Lot 1, 11 Cory St, Warner</td>
+                <td>Nick T.</td>
+                <td><span class="badge badge-amber">Invoice Pending</span></td>
+                <td class="r">$8,250</td>
+                <td class="r">33%</td>
+              </tr>
+              <tr data-group="po250">
+                <td class="mono">JS-2096</td>
+                <td class="mono">250-02</td>
+                <td>Lot 2, 11a Cory St, Warner</td>
+                <td>Mick R.</td>
+                <td><span class="badge badge-green">Active</span></td>
+                <td class="r">$7,900</td>
+                <td class="r">31%</td>
+              </tr>
+              <tr data-group="po250">
+                <td class="mono">JS-2097</td>
+                <td class="mono">250-03</td>
+                <td>Lot 1, 31 Everton Tce, Warner</td>
+                <td>Nick T.</td>
+                <td><span class="badge badge-green">Active</span></td>
+                <td class="r">$9,100</td>
+                <td class="r">35%</td>
+              </tr>
+              <tr data-group="po250">
+                <td class="mono">JS-2098</td>
+                <td class="mono">250-04</td>
+                <td>Lot 2, 29 Everton Tce, Warner</td>
+                <td>TBD</td>
+                <td><span class="badge badge-sched">Scheduled</span></td>
+                <td class="r">$8,400</td>
+                <td class="r">32%</td>
+              </tr>
+              <tr data-group="po250">
+                <td class="mono">JS-2099</td>
+                <td class="mono">250-05</td>
+                <td>Lot 3, 5 Wadi Pl, Warner</td>
+                <td>TBD</td>
+                <td><span class="badge badge-sched">Scheduled</span></td>
+                <td class="r">$7,800</td>
+                <td class="r">30%</td>
+              </tr>
+              <tr data-group="po250">
+                <td class="mono">JS-2100</td>
+                <td class="mono">250-06</td>
+                <td>Lot 6, 88 Merryvale Cct, Warner</td>
+                <td>TBD</td>
+                <td><span class="badge badge-sched">Scheduled</span></td>
+                <td class="r">$8,800</td>
+                <td class="r">34%</td>
+              </tr>
+              <tr data-group="po250">
+                <td class="mono">JS-2101</td>
+                <td class="mono">250-07</td>
+                <td>Lot 15, 10 Yellow Robin Crt, Warner</td>
+                <td>TBD</td>
+                <td><span class="badge badge-sched">Scheduled</span></td>
+                <td class="r">$7,500</td>
+                <td class="r">29%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 03: LIVE INVOICE TRACKER & A/R
+    =========================================== -->
+    <section id="tab-invoices" class="tab-panel">
+      <div class="th-guide">
+        <strong>🇹🇭 คู่มือการใช้งาน (Tab 03 — ตารางคุมบิลและลูกหนี้):</strong> สามารถคลิกแก้ไขตัวเลขหรือเปลี่ยนสถานะ <code>Paid?</code> เป็น <code>Yes</code> ในตารางได้โดยตรง ระบบจะคำนวณ GST (10%) และยอดคงค้าง (Outstanding) อัตโนมัติ พร้อมบันทึกเก็บไว้ในเบราว์เซอร์
+      </div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Invoice Tracker &amp; A/R Control</h1>
+          <div class="page-source" id="sourceNote">Live Editable Ledger · Auto-Calculates GST, Client Totals &amp; Combined A/R</div>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn-tide" onclick="addRow()">+ Add Invoice</button>
+          <button type="button" class="btn-outline" onclick="save(true)">💾 Save</button>
+          <button type="button" class="btn-outline" onclick="exportCSV()">↓ Export CSV</button>
+          <button type="button" class="btn-sunset" onclick="resetSeed()">Reset Seed</button>
+        </div>
+      </div>
+
+      <div id="msg" style="font-family:'DM Mono',monospace; font-size:11px; color:var(--green); margin-bottom:8px;"></div>
+
+      <!-- 4 Live Tracker KPIs -->
+      <div class="sub-kpi-row">
+        <div class="sub-kpi-box tide">
+          <div class="sub-kpi-lbl">Pump Tracker Invoiced (inc GST)</div>
+          <div class="sub-kpi-num" id="cTotal">$0.00</div>
+          <div class="sub-kpi-note" id="cCount">0 / 0 Paid</div>
+        </div>
+        <div class="sub-kpi-box green">
+          <div class="sub-kpi-lbl">Received (Cleared)</div>
+          <div class="sub-kpi-num" id="cRecv" style="color:var(--green);">$0.00</div>
+          <div class="sub-kpi-note green">Paid into Bank</div>
+        </div>
+        <div class="sub-kpi-box red">
+          <div class="sub-kpi-lbl">Pump Tracker Outstanding</div>
+          <div class="sub-kpi-num" id="cOut" style="color:var(--sunset);">$0.00</div>
+          <div class="sub-kpi-note red">Awaiting Payment</div>
+        </div>
+        <div class="sub-kpi-box shell">
+          <div class="sub-kpi-lbl">Commercial &amp; QBO A/R</div>
+          <div class="sub-kpi-num" style="color:var(--sunset);">$116,507</div>
+          <div class="sub-kpi-note red">Brooklyn $87.1K + QBO $29.4K</div>
+        </div>
+      </div>
+
+      <!-- Compact Live Tracker Table -->
+      <div class="panel-card">
+        <div class="panel-tag">
+          <span>Part A · Live Interactive Invoice Ledger</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span>GST (%):</span>
+            <input id="gstRate" type="number" step="0.01" value="10" style="width:55px; padding:3px 6px; font-family:'DM Mono',monospace;">
+          </div>
+        </div>
+
+        <div class="tracker-scroll">
+          <table class="tracker-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">Inv No.</th>
+                <th style="width:110px;">Date</th>
+                <th style="width:165px;">Client</th>
+                <th style="width:175px;">Site Address</th>
+                <th style="width:95px;">Job Ref</th>
+                <th style="width:85px; text-align:right;">Ex GST</th>
+                <th style="width:85px; text-align:right;">Total (Inc)</th>
+                <th style="width:78px;">Paid?</th>
+                <th style="width:85px; text-align:right;">Received</th>
+                <th style="width:85px; text-align:right;">Balance</th>
+                <th>Notes / Bank Ref</th>
+                <th style="width:28px;"></th>
+              </tr>
+            </thead>
+            <tbody id="body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5" id="footLabel">TOTAL</td>
+                <td class="calc-cell" id="fEx"></td>
+                <td class="calc-cell" id="fTot"></td>
+                <td></td>
+                <td class="calc-cell" id="fRecv"></td>
+                <td class="calc-cell" id="fOut"></td>
+                <td colspan="2"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Summary By Client & QBO / Commercial A/R -->
+      <div class="grid-2">
+        <div class="panel-card">
+          <div class="panel-tag"><span>Summary By Client (Auto-Grouped)</span></div>
+          <div class="table-wrap">
+            <table class="m-table">
+              <thead>
+                <tr>
+                  <th>Client Name</th>
+                  <th class="r">Inv</th>
+                  <th class="r">Total Inc GST</th>
+                  <th class="r">Received</th>
+                  <th class="r">Balance</th>
+                </tr>
+              </thead>
+              <tbody id="byClient"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-tag">
+            <span>Part B &amp; C · QBO &amp; Commercial A/R Ageing</span>
+            <span class="badge badge-red">Action Required</span>
+          </div>
+          <div class="table-wrap">
+            <table class="m-table">
+              <thead>
+                <tr>
+                  <th>Invoice No.</th>
+                  <th>Customer</th>
+                  <th>Ageing / Status</th>
+                  <th class="r">Open Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">INV-3045 / 47 / 49</td>
+                  <td>Peter Jackson Homes (3 Inv)</td>
+                  <td><span class="badge badge-red">31–60 Days Overdue</span></td>
+                  <td class="r"><strong>$27,684.80</strong></td>
+                </tr>
+                <tr>
+                  <td class="mono">INV-3053 (QBO)</td>
+                  <td>Peter Jackson Homes (# Collision)</td>
+                  <td><span class="badge badge-amber">1–30 Days Overdue</span></td>
+                  <td class="r"><strong>$1,702.80</strong></td>
+                </tr>
+                <tr>
+                  <td class="mono">INV-2073–2089</td>
+                  <td>Brooklyn Square Pty Ltd (3 Inv)</td>
+                  <td><span class="badge badge-red">Overdue (+23–34d)</span></td>
+                  <td class="r"><strong>$80,188.00</strong></td>
+                </tr>
+                <tr>
+                  <td class="mono">INV-2067</td>
+                  <td>Downer Utilities</td>
+                  <td><span class="badge badge-amber">Due Soon</span></td>
+                  <td class="r"><strong>$7,711.00</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 04: P&L & OFFICIAL DOCUMENT PACK
+    =========================================== -->
+    <section id="tab-pnl" class="tab-panel">
+      <div class="th-guide">
+        <strong>🇹🇭 คู่มือการใช้งาน (Tab 04 — งบกำไรและคลังเอกสาร):</strong> ด้านซ้ายแสดงงบ P&amp;L จริง ด้านขวาคำนวณกำไรหลังหักค่าแรงเจ้าของ ส่วนด้านล่างสุดเป็นทางลัดเปิดเอกสารมาตรฐานภาษาอังกฤษทั้งหมดของบริษัท
+      </div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">P&amp;L Margin &amp; Official Document Suite</h1>
+          <div class="page-source">FY2025 Financial Performance · Standardized Australian Templates</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- P&L Breakdown -->
+        <div class="panel-card">
+          <div class="panel-tag"><span>Revenue, COGS &amp; Operating Expenses (FY2025)</span></div>
+          <div class="table-wrap">
+            <table class="m-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th class="r">Amount (AUD)</th>
+                  <th class="r">% of Rev</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Revenue</strong> — Concreting Works</td><td class="r">$613,535</td><td class="r">87.6%</td></tr>
+                <tr><td><strong>Revenue</strong> — Pump Hire</td><td class="r">$86,753</td><td class="r">12.4%</td></tr>
+                <tr style="background:var(--fog);"><td><strong>COGS</strong> — Subcontractor Labour</td><td class="r">$331,980</td><td class="r">47.4%</td></tr>
+                <tr style="background:var(--fog);"><td><strong>COGS</strong> — Supplies, Materials &amp; Tools</td><td class="r">$145,759</td><td class="r">20.8%</td></tr>
+                <tr><td><strong style="color:var(--tide);">Gross Profit</strong></td><td class="r"><strong style="color:var(--tide);">$221,154</strong></td><td class="r"><strong style="color:var(--tide);">31.6%</strong></td></tr>
+                <tr><td><strong>Operating Expenses (OpEx)</strong> — Wages, Fuel, Rent, MV</td><td class="r">$115,920</td><td class="r">16.6%</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Net Profit (After OpEx)</td>
+                  <td class="total-val">$105,234</td>
+                  <td class="r">15.0%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Economic Profit Calculator -->
+        <div class="panel-card">
+          <div class="panel-tag"><span>Economic Real Profit Margin Calculator</span></div>
+          <div class="sub-kpi-row cols-3" style="margin-bottom:12px;">
+            <div class="sub-kpi-box">
+              <div class="sub-kpi-lbl">Gross Margin</div>
+              <div class="sub-kpi-num">31.6%</div>
+            </div>
+            <div class="sub-kpi-box">
+              <div class="sub-kpi-lbl">Net Margin</div>
+              <div class="sub-kpi-num">15.0%</div>
+            </div>
+            <div class="sub-kpi-box tide">
+              <div class="sub-kpi-lbl">Economic Margin</div>
+              <div class="sub-kpi-num" id="econ-margin-val" style="color:var(--tide);">3.9%</div>
+            </div>
+          </div>
+          <div class="sub-kpi-row cols-3" style="margin-bottom:0;">
+            <div>
+              <label style="font-family:'DM Mono',monospace; font-size:10px; color:#666;">OWNER RATE ($/HR)</label>
+              <input type="number" id="inp-rate" value="45" oninput="calcEcon()" style="width:100%; padding:7px; border:1px solid var(--border); border-radius:4px; margin-top:4px; font-family:'DM Mono',monospace;">
+            </div>
+            <div>
+              <label style="font-family:'DM Mono',monospace; font-size:10px; color:#666;">HOURS / WEEK</label>
+              <input type="number" id="inp-hrs" value="36" oninput="calcEcon()" style="width:100%; padding:7px; border:1px solid var(--border); border-radius:4px; margin-top:4px; font-family:'DM Mono',monospace;">
+            </div>
+            <div>
+              <label style="font-family:'DM Mono',monospace; font-size:10px; color:#666;">WEEKS / YEAR</label>
+              <input type="number" id="inp-wks" value="48" oninput="calcEcon()" style="width:100%; padding:7px; border:1px solid var(--border); border-radius:4px; margin-top:4px; font-family:'DM Mono',monospace;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Official Document Cards -->
+      <div class="panel-card">
+        <div class="panel-tag"><span>Official M-INFINITY 888 Document &amp; Operational Suite</span></div>
+        <div class="doc-pack-grid">
+          <div class="doc-card tide">
+            <div>
+              <div class="sub-kpi-lbl">SITE QA &amp; BACK-CHARGE PROTECTION</div>
+              <h3>Field Defender Suite</h3>
+              <p>AS 2870 Plan Input Engine, Concrete Volume Calculator, Pour Card, Visual Reo Card &amp; Pre-Pour ITP Hold Point Lock.</p>
+            </div>
+            <a class="btn-tide" href="M-INFINITY_Field_Defender.html">Open Field Defender →</a>
+          </div>
+
+          <div class="doc-card tide">
+            <div>
+              <div class="sub-kpi-lbl">OPERATIONS &amp; QBO SYNC</div>
+              <h3>M-INFINITY Hub</h3>
+              <p>Daily operational workspace: Work Orders, Quotes, Site Photos, Schedule &amp; 1-Click QBO Excel Report Sync.</p>
+            </div>
+            <a class="btn-tide" href="M-INFINITY_Hub.html">Open M-INFINITY Hub →</a>
+          </div>
+
+          <div class="doc-card shell">
+            <div>
+              <div class="sub-kpi-lbl">MASTER GATE PACK (§00–§11)</div>
+              <h3>M-INFINITY Job File</h3>
+              <p>11-Stage Gate Control Dossier from Job Card &amp; SWMS through to Handover Sign-Off and Cost Close-Out.</p>
+            </div>
+            <a class="btn-outline" href="M-INFINITY Job File.html">Open Job File →</a>
+          </div>
+
+          <div class="doc-card shell">
+            <div>
+              <div class="sub-kpi-lbl">CLIENT QUOTATIONS</div>
+              <h3>Quotation Templates</h3>
+              <p>Official itemized quotation template with standard scope, exclusions, and completed site examples.</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a class="btn-outline" href="Minfinity888_Quote_Template.html" target="_blank">Blank Quote</a>
+              <a class="btn-outline" href="Q-2026-022_Scott_WightsMountain.html" target="_blank">Scott Quote</a>
+            </div>
+          </div>
+
+          <div class="doc-card sunset">
+            <div>
+              <div class="sub-kpi-lbl">BILLING &amp; RECEIPTS</div>
+              <h3>Tax Invoice &amp; Receipt</h3>
+              <p>Standard Tax Invoice and Official Receipt templates compliant with ABN 13 681 609 192 &amp; QBCC 728980.</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a class="btn-outline" href="Minfinity888_Invoice_Template.html" target="_blank">Tax Invoice</a>
+              <a class="btn-outline" href="Minfinity888_Receipt_Template.html" target="_blank">Receipt</a>
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <div>
+              <div class="sub-kpi-lbl">ACCOUNTING RECONCILIATION</div>
+              <h3>QBO Audit Report</h3>
+              <p>Detailed QuickBooks Online A/R reconciliation, duplicate invoice audit, and correction checklist.</p>
+            </div>
+            <a class="btn-outline" href="M-INFINITY_QBO_Reconciliation_Report.html" target="_blank">Open QBO Audit →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    <div>M-Infinity888 Pty Ltd · ABN 13 681 609 192 · QBCC 728980</div>
+    <div>MERP v2.1 — Unified Executive Command Center</div>
+  </footer>
+
+  <script>
+    function toggleThaiGuide() {
+      document.body.classList.toggle('show-th');
+      const on = document.body.classList.contains('show-th');
+      document.getElementById('btn-th-toggle').textContent = on
+        ? '🇹🇭 คู่มือไทย: เปิดอยู่ (ซ่อนอัตโนมัติเวลาสั่งพิมพ์)'
+        : '🇹🇭 คู่มือไทย: ปิดอยู่ (คลิกเพื่อดูคำอธิบาย)';
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function filterJobs(group, btn) {
+      document.querySelectorAll('#tab-jobs .page-actions .btn-outline').forEach(b => b.classList.remove('active-filter'));
+      if (btn) btn.classList.add('active-filter');
+      document.querySelectorAll('#all-jobs-table tbody tr').forEach(tr => {
+        if (group === 'all' || tr.dataset.group === group) {
+          tr.style.display = '';
+        } else {
+          tr.style.display = 'none';
+        }
+      });
+    }
+
+    function calcEcon() {
+      const rev = 700288;
+      const net = 105234;
+      const rate = parseFloat(document.getElementById('inp-rate').value) || 0;
+      const hrs = parseFloat(document.getElementById('inp-hrs').value) || 0;
+      const wks = parseFloat(document.getElementById('inp-wks').value) || 0;
+      const ownerCost = rate * hrs * wks;
+      const econProfit = net - ownerCost;
+      const econMargin = (econProfit / rev) * 100;
+      document.getElementById('econ-margin-val').textContent = econMargin.toFixed(1) + '%';
+    }
+    calcEcon();
+
+    // ====================================================
+    // COMPACT LIVE INVOICE TRACKER ENGINE (100% ENGLISH)
+    // ====================================================
+    const STORE = "minf_inv_tracker_oct2026_v3";
+    const COMMERCIAL_AR = 116506.60;
+    const SEED = [
+      {inv:"INV-3052", date:"2026-08-28", client:"T&L Concrete Pumping", site:"61/65 Heritage Ave, Morayfield", ref:"", ex:1675, paid:"Yes", recv:1842.50, notes:"Cleared (064-473)"},
+      {inv:"INV-3053", date:"2026-09-03", client:"Abbe", site:"122 Peachester Rd, Beerwah", ref:"JP-2026-011", ex:2379.50, paid:"No", recv:0, notes:"⚠ Collides with QBO INV-3053"},
+      {inv:"INV-3054", date:"2026-09-03", client:"T&L Concrete Pumping", site:"847 Old Gympie Rd, Peterson", ref:"JS-2109", ex:1403, paid:"Yes", recv:1543.30, notes:"Paid 13/09/2026"},
+      {inv:"INV-3055", date:"2026-09-04", client:"T&L Concrete Pumping", site:"Lot 7235 Corymbia Cres, Banya", ref:"JS-2111", ex:1266, paid:"Yes", recv:1392.60, notes:"Paid 13/09/2026"},
+      {inv:"INV-3056", date:"2026-09-08", client:"T&L Concrete Pumping", site:"Heritage Lane, Gympie", ref:"JS-2112", ex:1353, paid:"Yes", recv:1488.30, notes:"Paid 25/09/2026"},
+      {inv:"INV-3057", date:"2026-09-09", client:"T&L Concrete Pumping", site:"1728 Tender St, Morayfield", ref:"JP-2026-013", ex:1200, paid:"Yes", recv:1320, notes:"Paid 25/09/2026"},
+      {inv:"INV-3058", date:"2026-09-10", client:"T&L Concrete Pumping", site:"1727 Tender St, Morayfield", ref:"JP-2026-014", ex:1200, paid:"Yes", recv:1320.00, notes:"Paid 05/10/2026"},
+      {inv:"INV-3059", date:"2026-09-24", client:"T&L Concrete Pumping", site:"Kent St, Maryborough", ref:"JP-2026-015", ex:1391.40, paid:"Yes", recv:1530.54, notes:"Paid 05/10/2026"},
+      {inv:"INV-3060", date:"2026-09-24", client:"T&L Concrete Pumping", site:"64 Sagebush St, Caboolture", ref:"JP-2026-016", ex:1200, paid:"Yes", recv:1320.00, notes:"Paid 05/10/2026"},
+      {inv:"INV-3061", date:"2026-09-24", client:"T&L Concrete Pumping", site:"418 Gregory Tce, Urraween", ref:"JP-2026-017", ex:2160.60, paid:"No", recv:0, notes:"Awaiting payment"},
+      {inv:"INV-3062", date:"2026-09-25", client:"CoBia Concrete Pumping", site:"Ironwood St, Nirimba", ref:"JP-2026-018", ex:1548, paid:"No", recv:0, notes:"⚠ Duplicate # with Patty"},
+      {inv:"INV-3062-PATTY", date:"2026-09-27", client:"Paparat (Patty)", site:"30 Ridgview Pl, Woombye", ref:"JP-2026-018", ex:4100, paid:"No", recv:0, notes:"Driveway ($4,510 inc)"},
+      {inv:"INV-3063", date:"2026-09-29", client:"T&L Concrete Pumping", site:"7242 Corymbia Ave, Banya", ref:"JP-2026-019", ex:1536, paid:"No", recv:0, notes:""},
+      {inv:"INV-3064", date:"2026-09-29", client:"T&L Concrete Pumping", site:"7242 Corymbia Ave, Banya", ref:"JP-2026-020", ex:1536, paid:"No", recv:0, notes:""},
+      {inv:"INV-3065", date:"2026-10-01", client:"T&L Concrete Pumping", site:"111 Dunmail Dr, Oakhurst", ref:"JP-2026-021", ex:1422, paid:"No", recv:0, notes:""},
+      {inv:"INV-3066", date:"2026-10-13", client:"T&L Concrete Pumping", site:"Lot 564 Rossella Cct, Morayfield", ref:"JP-2026-022", ex:1503, paid:"No", recv:0, notes:""},
+      {inv:"INV-57", date:"2026-10-12", client:"Sharon Quigley (QR)", site:"QR Construction", ref:"JP-2026-021", ex:600, paid:"Yes", recv:660.00, notes:"Official Receipt RCT-57"}
+    ];
+
+    const money = n => "$" + (Number(n) || 0).toLocaleString("en-AU", {minimumFractionDigits:2, maximumFractionDigits:2});
+    const moneyInt = n => "$" + Math.round(Number(n) || 0).toLocaleString("en-AU");
+    const n = v => { const x = parseFloat(String(v).replace(/[^0-9.\-]/g, "")); return isNaN(x) ? 0 : x; };
+    let rows = [];
+
+    function blank(){
+      return {inv:"", date:"", client:"", site:"", ref:"", ex:0, paid:"No", recv:0, notes:""};
+    }
+
+    function field(cls, value, type){
+      const el = document.createElement(type === "select" ? "select" : "input");
+      if (cls) el.className = cls;
+      if (type === "select") {
+        ["No","Yes","Partial"].forEach(opt => {
+          const o = document.createElement("option");
+          o.value = opt; o.textContent = opt;
+          if (opt === value) o.selected = true;
+          el.appendChild(o);
+        });
+      } else {
+        el.type = type || "text";
+        el.value = value == null ? "" : value;
+      }
+      el.addEventListener("input", onEdit);
+      el.addEventListener("change", onEdit);
+      return el;
+    }
+
+    function render(list){
+      rows = list.map(r => Object.assign(blank(), r));
+      const body = document.getElementById("body");
+      body.innerHTML = "";
+      rows.forEach((r, i) => body.appendChild(rowEl(r, i)));
+      calc();
+    }
+
+    function rowEl(r){
+      const tr = document.createElement("tr");
+      const cells = [
+        ["inv-key-in", r.inv, "text", "inv"],
+        ["", r.date, "date", "date"],
+        ["", r.client, "text", "client"],
+        ["", r.site, "text", "site"],
+        ["mono-in", r.ref, "text", "ref"],
+        ["num-in", r.ex, "number", "ex"]
+      ];
+      cells.forEach(([cls, val, type, key]) => {
+        const td = document.createElement("td");
+        const input = field(cls, val, type);
+        input.dataset.k = key;
+        if (type === "number") { input.step = "0.01"; input.min = "0"; }
+        td.appendChild(input);
+        tr.appendChild(td);
+      });
+      const tot = document.createElement("td"); tot.className = "calc-cell tot"; tr.appendChild(tot);
+      const paid = document.createElement("td");
+      const paidIn = field("", r.paid || "No", "select"); paidIn.dataset.k = "paid"; paid.appendChild(paidIn); tr.appendChild(paid);
+      const recv = document.createElement("td");
+      const recvIn = field("num-in", r.recv, "number"); recvIn.dataset.k = "recv"; recvIn.step = "0.01"; recv.appendChild(recvIn); tr.appendChild(recv);
+      const out = document.createElement("td"); out.className = "calc-cell out-cell out"; tr.appendChild(out);
+      const notes = document.createElement("td");
+      const notesIn = field("", r.notes, "text"); notesIn.dataset.k = "notes"; notes.appendChild(notesIn); tr.appendChild(notes);
+      const del = document.createElement("td");
+      const btn = document.createElement("button");
+      btn.className = "del-btn"; btn.type = "button"; btn.textContent = "×";
+      btn.onclick = () => { tr.remove(); calc(); save(false); };
+      del.appendChild(btn); tr.appendChild(del);
+
+      paidIn.addEventListener("change", () => {
+        if (paidIn.value === "Yes" && n(recvIn.value) === 0) recvIn.value = (n(tr.querySelector('[data-k="ex"]').value) * (1 + rate())).toFixed(2);
+        if (paidIn.value === "No") recvIn.value = "0";
+        calc();
+        save(false);
+      });
+      return tr;
+    }
+
+    function rate(){ return (n(document.getElementById("gstRate").value) || 0) / 100; }
+
+    function readRow(tr){
+      const o = {};
+      tr.querySelectorAll("[data-k]").forEach(el => o[el.dataset.k] = el.value);
+      o.ex = n(o.ex); o.recv = n(o.recv);
+      return o;
+    }
+
+    function calc(){
+      const gstR = rate();
+      const trs = [...document.querySelectorAll("#body tr")];
+      let exS=0, totS=0, recvS=0, outS=0, paidN=0;
+      const clients = {};
+      trs.forEach(tr => {
+        const r = readRow(tr);
+        const gst = Math.round(r.ex * gstR * 100) / 100;
+        const total = Math.round((r.ex + gst) * 100) / 100;
+        let recv = r.recv;
+        if (r.paid === "Yes" && recv === 0) recv = total;
+        const out = Math.round((total - recv) * 100) / 100;
+        tr.querySelector(".tot").textContent = money(total);
+        tr.querySelector(".out").textContent = money(out);
+        tr.classList.toggle("paid", r.paid === "Yes");
+        tr.classList.toggle("partial", r.paid === "Partial");
+        exS += r.ex; totS += total; recvS += recv; outS += out;
+        if (r.paid === "Yes") paidN++;
+        const client = r.client || "(Unspecified)";
+        if (!clients[client]) clients[client] = {n:0, tot:0, recv:0, out:0};
+        clients[client].n++; clients[client].tot += total; clients[client].recv += recv; clients[client].out += out;
+      });
+      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set("cTotal", money(totS));
+      set("cRecv", money(recvS));
+      set("cOut", money(outS));
+      set("cCount", paidN + " / " + trs.length + " Paid");
+      set("fEx", money(exS));
+      set("fTot", money(totS));
+      set("fRecv", money(recvS));
+      set("fOut", money(outS));
+      set("footLabel", "TOTAL (" + trs.length + " INVOICES)");
+      set("hero-ar-total", moneyInt(COMMERCIAL_AR + outS));
+
+      const bc = document.getElementById("byClient");
+      bc.innerHTML = "";
+      Object.keys(clients).sort().forEach(name => {
+        const c = clients[name];
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + name.replace(/</g,"&lt;") + "</td><td class='r'>" + c.n + "</td><td class='r'>" + money(c.tot) + "</td><td class='r' style='color:var(--green);'>" + money(c.recv) + "</td><td class='r' style='color:var(--sunset);font-weight:600;'>" + money(c.out) + "</td>";
+        bc.appendChild(tr);
+      });
+    }
+
+    function snapshot(){
+      return {
+        gstRate: document.getElementById("gstRate").value,
+        savedAt: new Date().toISOString(),
+        rows: [...document.querySelectorAll("#body tr")].map(readRow)
+      };
+    }
+
+    function save(show){
+      localStorage.setItem(STORE, JSON.stringify(snapshot()));
+      if (show) document.getElementById("msg").textContent = "✓ Saved in browser · " + new Date().toLocaleTimeString();
+    }
+
+    let timer;
+    function onEdit(){ calc(); clearTimeout(timer); timer = setTimeout(() => save(false), 400); }
+
+    function addRow(){
+      document.getElementById("body").appendChild(rowEl(blank()));
+      calc();
+    }
+
+    function exportCSV(){
+      const head = ["Inv","Date","Client","Site","Job Ref","Ex GST","Total Inc GST","Paid","Received","Outstanding","Notes"];
+      const lines = [head.join(",")];
+      document.querySelectorAll("#body tr").forEach(tr => {
+        const r = readRow(tr);
+        const total = Math.round(r.ex * (1 + rate()) * 100) / 100;
+        const vals = [r.inv, r.date, r.client, r.site, r.ref, r.ex.toFixed(2), total.toFixed(2), r.paid, r.recv.toFixed(2), (total - r.recv).toFixed(2), r.notes];
+        lines.push(vals.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(","));
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
+      a.download = "M-INFINITY_Invoice_Tracker.csv";
+      a.click();
+    }
+
+    function resetSeed(){
+      if (!confirm("Reset table to original seed data?")) return;
+      localStorage.removeItem(STORE);
+      document.getElementById("gstRate").value = "10";
+      render(SEED);
+    }
+
+    document.getElementById("gstRate").addEventListener("input", onEdit);
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (saved && Array.isArray(saved.rows)) {
+        if (saved.gstRate != null) document.getElementById("gstRate").value = saved.gstRate;
+        render(saved.rows);
+      } else {
+        render(SEED);
+      }
+    } catch (e) {
+      render(SEED);
+    }
+  </script>
+</body>
+</html>

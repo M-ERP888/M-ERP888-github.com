@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-INFINITY Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Lato:wght@300;400;700&family=Noto+Sans+Thai:wght@300;400&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, exact, solid. A builder's trusted subcontractor, not a sales pitch.
+   IDEA: the page behaves like a brand book / project dossier: meta on the left, a pinned collage on the right.
+   PICTURE: drawn collages of a boom pump over a fresh slab, with the brand's colour dots and two-box mark.
+   COLOUR and TYPE: off-white ground, navy ink, taupe support, tan accent; Josefin Sans 300 wide caps, Lato body, DM Mono labels.
+   LAYOUT: Momentus-style two columns with lots of air; project pages by #hash; navy footer that carries contact. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F4F2EE,#141E30);--paper:light-dark(#FFFFFF,#1C2B44);--ink:light-dark(#1C2B44,#F4F2EE);
+ --taupe:light-dark(#6F6862,#B8B0A7);--tan:#A88B74;--tant:light-dark(#7A5F49,#C9AE95);--line:light-dark(#DDD7CE,#2E3D58);
+ --navy:#1C2B44;--off:#F4F2EE}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Lato,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.disp{font-family:"Josefin Sans",sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.32em;line-height:1.15;margin:0}
+.lab{font:400 12px/1.6 "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+.tan{color:var(--tant)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand svg{width:54px;height:30px;flex:none}
+.brand b{font:300 18px/1 "Josefin Sans",sans-serif;letter-spacing:.34em}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font:400 14px/1 Lato,sans-serif;letter-spacing:.06em;padding:14px 12px;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--tan)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--tan);outline-offset:3px}
+/* split layout */
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start;padding-block:clamp(48px,7vw,104px)}
+.meta h1,.meta h2{font-size:clamp(26px,3.4vw,44px);margin-bottom:10px}
+.dash{display:block;width:14px;height:1px;background:var(--ink);margin:18px 0 22px}
+.meta dl{margin:0;display:grid;gap:6px}
+.meta dt{font:400 13px/1.5 "Josefin Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.meta dd{margin:0 0 10px;font:400 13px/1.5 "Josefin Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--tant)}
+.meta p{max-width:34em;color:var(--ink)}
+.collage{position:relative;aspect-ratio:5/4.2}
+.collage svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:13px;color:var(--taupe);margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:400 13px/1 "Josefin Sans",sans-serif;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--navy);border-color:var(--navy);color:var(--off)}
+.btn:hover{border-color:var(--tan)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+/* services */
+.band{border-top:1px solid var(--line);padding:clamp(48px,6vw,88px) 0}
+.band h2{font-size:clamp(20px,2.2vw,28px);margin-bottom:36px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:28px 24px 30px 0;border-bottom:1px solid var(--line)}
+.svc h3{font:400 15px/1.4 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px}
+.svc p{margin:0;font-size:16px;color:var(--taupe);max-width:28em}
+/* work grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.card{text-decoration:none;display:block}
+.card .ph{aspect-ratio:4/3;background:var(--paper);overflow:hidden;position:relative}
+.card .ph svg{width:100%;height:100%;display:block;transition:transform .8s ease}
+.card:hover .ph svg{transform:scale(1.03)}
+.card h3{font:300 18px/1.3 "Josefin Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:18px 0 4px}
+/* project page */
+.objective{font-size:clamp(18px,1.6vw,21px);line-height:1.6;max-width:36em}
+.scope{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.scope li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.scope li span:last-child{color:var(--tant);text-align:right;white-space:nowrap}
+.gal{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(12px,2vw,24px);margin-top:clamp(32px,4vw,56px)}
+.gal .ph{background:var(--paper);aspect-ratio:4/3}.gal .ph.tall{grid-row:span 2;aspect-ratio:auto;min-height:100%}
+.gal svg{width:100%;height:100%;display:block}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:28px 0 0;margin-top:56px}
+/* contact */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+label{display:grid;gap:6px}
+label .lab{letter-spacing:.14em}
+input,select,textarea{font:400 16px/1.4 Lato,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:13px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.full{grid-column:1/-1}
+.ok{grid-column:1/-1;border:1px solid var(--tan);padding:18px 20px;background:var(--paper);font-size:15px}
+.ok pre{white-space:pre-wrap;font:400 13px/1.6 "DM Mono",monospace;margin:10px 0 14px}
+/* footer */
+footer{background:#0E1626;color:#E9E5DE;padding:clamp(56px,7vw,96px) 0 36px;margin-top:clamp(48px,6vw,88px)}
+.ft{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:36px}
+footer .lab{color:#A88B74;display:block;margin-bottom:10px}
+footer p{margin:0;font-size:15px;color:#C9C3BA}
+.blank{border-bottom:1px dashed #6F6862;color:#8E877F}
+.legal{border-top:1px solid #26334A;margin-top:56px;padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 11px/1.6 "DM Mono",monospace;letter-spacing:.14em;color:#8E877F}
+[hidden]{display:none!important}
+.view{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}.card .ph svg{transition:none}}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.grid,form,.gal{grid-template-columns:minmax(0,1fr)}.gal .ph.tall{grid-row:auto;aspect-ratio:4/3}nav a{padding:12px 8px;font-size:13px}.brand b{font-size:15px;letter-spacing:.26em}.disp{letter-spacing:.22em}.ft{grid-template-columns:minmax(0,1fr)}.collage{aspect-ratio:5/4.6}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="mark" viewBox="0 0 122 68"><rect x="3" y="3" width="58" height="62" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="61" y="3" width="58" height="62" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="78" y="22" width="24" height="24" fill="#A88B74"/></symbol>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E5DE"/><stop offset="1" stop-color="#D3CCC2"/></linearGradient>
+  <linearGradient id="nv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25395A"/><stop offset="1" stop-color="#121C2E"/></linearGradient>
+  <linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9B2A9"/><stop offset="1" stop-color="#8E877F"/></linearGradient>
+  <linearGradient id="wet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7D766F"/><stop offset=".5" stop-color="#A39B92"/><stop offset="1" stop-color="#6F6862"/></linearGradient>
+  <pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7H14M7 0V14" stroke="#1C2B44" stroke-opacity=".28" stroke-width="1"/></pattern>
+  <!-- boom pump truck, drawn at 400x200, boom folded up and out -->
+  <symbol id="pump" viewBox="0 0 400 260">
+   <rect x="20" y="196" width="300" height="30" fill="#1C2B44"/>
+   <rect x="20" y="196" width="300" height="4" fill="#3A4C6C"/>
+   <path d="M250 150h52l26 30v16h-78z" fill="#E9E5DE" stroke="#1C2B44" stroke-width="2"/>
+   <path d="M260 158h34l18 22h-52z" fill="#1C2B44" opacity=".85"/>
+   <rect x="40" y="170" width="200" height="26" fill="#6F6862"/>
+   <rect x="60" y="150" width="70" height="20" fill="#A88B74"/>
+   <g fill="#121C2E"><circle cx="70" cy="230" r="17"/><circle cx="112" cy="230" r="17"/><circle cx="276" cy="230" r="17"/></g>
+   <g fill="#B9B2A9"><circle cx="70" cy="230" r="6"/><circle cx="112" cy="230" r="6"/><circle cx="276" cy="230" r="6"/></g>
+   <path d="M20 214l-14 32M320 214l16 32" stroke="#1C2B44" stroke-width="5"/>
+   <g stroke="#1C2B44" stroke-linecap="round" fill="none">
+    <path d="M190 160L150 60" stroke-width="14"/><path d="M150 60L300 18" stroke-width="11"/><path d="M300 18L392 70" stroke-width="8"/><path d="M392 70L392 128" stroke-width="4"/>
+   </g>
+   <g stroke="#F4F2EE" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M188 154L152 64"/><path d="M154 58L296 18"/></g>
+   <circle cx="190" cy="160" r="12" fill="#A88B74"/><circle cx="150" cy="60" r="8" fill="#A88B74"/><circle cx="300" cy="18" r="6" fill="#A88B74"/>
+  </symbol>
+  <!-- timber frame house silhouette -->
+  <symbol id="frame" viewBox="0 0 300 200">
+   <path d="M20 90L150 20L280 90" fill="none" stroke="#6F6862" stroke-width="5"/>
+   <g stroke="#6F6862" stroke-width="4"><path d="M40 82V190M80 62V190M120 42V190M180 42V190M220 62V190M260 82V190"/><path d="M30 190H270M30 130H270"/></g>
+  </symbol>
+ </defs>
+</svg>
+
+<header><div class="wrap hd">
+ <a class="brand" href="#home" aria-label="M-INFINITY home"><svg style="color:var(--ink)"><use href="#mark"/></svg><b>M-INFINITY</b></a>
+ <nav id="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="main"></main>
+
+<footer id="contact-footer"><div class="wrap">
+ <div class="ft">
+  <div><svg width="96" height="54" style="color:#E9E5DE" aria-hidden="true"><use href="#mark"/></svg>
+   <p class="disp" style="font-size:20px;color:#F4F2EE;margin:22px 0 12px">M-INFINITY 888</p>
+   <p style="max-width:26em">Concrete placing and boom pump hire for builders across Brisbane and South East Queensland.</p></div>
+  <div><span class="lab">Phone</span><p><span class="blank">add phone number</span></p></div>
+  <div><span class="lab">Email</span><p><span class="blank">add email</span></p></div>
+  <div><span class="lab">Service area</span><p>Brisbane · Moreton Bay<br>Logan · Ipswich<br>Gold &amp; Sunshine Coast</p></div>
+ </div>
+ <div class="legal"><span>M-INFINITY 888 PTY LTD · ABN 13 681 609 192</span><span>QBCC licence <span class="blank">confirm number</span></span></div>
+</div></footer>
+
+<script>
+{
+const P=[
+ {id:'warner',name:'Warner',sub:'Warner, QLD',type:'Residential slab',obj:'Place and finish a new house slab with a boom pump in one continuous pour, keeping the builder’s frame start date.',scope:[['Pour type','House slab & footings'],['Pump','Boom pump'],['Builder','to confirm'],['Year','to confirm']],tone:0},
+ {id:'everton-terrace',name:'Everton Terrace',sub:'Brisbane, QLD',type:'Tight-access pour',obj:'Reach a rear-lot pour over the existing structure without blocking the street, with the boom set up from the kerb.',scope:[['Pour type','Slab over tight access'],['Pump','Boom pump'],['Builder','to confirm'],['Year','to confirm']],tone:1},
+ {id:'gordon-parade',name:'Gordon Parade',sub:'Brisbane, QLD',type:'Multi-stage pour',obj:'Coordinate staged pours with the builder’s program and inspections, so each stage was ready for the next trade.',scope:[['Pour type','Staged slab pours'],['Pump','Boom pump'],['Builder','to confirm'],['Year','to confirm']],tone:2},
+ {id:'lilywood',name:'Lilywood',sub:'South East QLD',type:'Estate housing',obj:'Deliver repeat slabs across an estate on a steady weekly rhythm, with the same crew and the same finish every time.',scope:[['Pour type','Estate house slabs'],['Pump','Boom pump'],['Builder','to confirm'],['Year','to confirm']],tone:3}];
+const SVC=[['Boom pump hire','Operated boom pump for slabs, footings and suspended pours where a truck can’t reach.'],['Concrete placing','A crew that places, screeds and finishes, so the builder deals with one team on the day.'],['Slabs & footings','Residential house slabs, garages, driveways and footings across SE Queensland.'],['Pour coordination','Booking, plant and timing lined up with your program, inspections and supplier.']];
+const DOTS='<g><circle cx="34" cy="150" r="13" fill="#6F6862"/><circle cx="34" cy="190" r="13" fill="#1C2B44"/><circle cx="34" cy="230" r="13" fill="#F4F2EE" stroke="#DDD7CE"/><circle cx="34" cy="270" r="13" fill="#A88B74"/></g>';
+// the hero/project collage: layered panels like a pinned mood board
+const collage=(t,label)=>`<svg viewBox="0 0 600 500" role="img" aria-label="${label} collage">
+ ${DOTS}
+ <rect x="80" y="130" width="170" height="250" fill="url(#sky)"/>
+ <use href="#frame" x="88" y="230" width="156" height="110" opacity=".7"/>
+ <rect x="80" y="330" width="170" height="50" fill="url(#slab)"/>
+ <rect x="240" y="40" width="190" height="330" fill="url(#nv)"/>
+ <path d="M240 300 C300 260 330 330 380 290 S430 300 430 300 V370 H240Z" fill="url(#wet)" opacity="${.6+t*.1}"/>
+ <rect x="340" y="90" width="260" height="250" fill="#CFC8BF"/>
+ <rect x="340" y="250" width="260" height="90" fill="url(#slab)"/>
+ <rect x="340" y="250" width="260" height="90" fill="url(#mesh)"/>
+ <use href="#pump" x="${300+t*6}" y="96" width="290" height="190"/>
+ <g opacity=".5" stroke="#DDD7CE" fill="none" stroke-width="2">${[0,1,2].map(i=>`<rect x="${110+i*44}" y="388" width="40" height="54"/><path d="M${116+i*44} 436l14-42 14 42 14-42"/>`).join('')}</g>
+ <text x="590" y="440" text-anchor="end" font-family="Josefin Sans" font-weight="300" font-size="30" letter-spacing="10" fill="currentColor">${label.toUpperCase()}</text>
+</svg>`;
+const thumb=(t)=>{const g=[['#1C2B44','#A88B74'],['#6F6862','#1C2B44'],['#A88B74','#1C2B44'],['#25395A','#B9B2A9']][t];return `<svg viewBox="0 0 400 300" aria-hidden="true">
+ <rect width="400" height="300" fill="${g[0]}"/><rect x="0" y="200" width="400" height="100" fill="url(#slab)"/><rect x="0" y="200" width="400" height="100" fill="url(#mesh)"/>
+ <rect x="${30+t*60}" y="40" width="${120-t*10}" height="150" fill="${g[1]}" opacity=".55"/>
+ <use href="#pump" x="${120-t*25}" y="70" width="${260-t*8}" height="170"/></svg>`};
+const shot=(t,k)=>`<svg viewBox="0 0 400 ${k?520:300}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <rect width="400" height="${k?520:300}" fill="${['#D3CCC2','#1C2B44','#E9E5DE'][k]}"/>
+ ${k==1?`<use href="#mark" x="60" y="190" width="280" height="156" style="color:#F4F2EE"/>`:k==2?`<rect y="150" width="400" height="150" fill="url(#wet)"/><path d="M0 170 C120 140 260 200 400 160" stroke="#F4F2EE" stroke-opacity=".5" fill="none" stroke-width="2"/>`:`<rect y="190" width="400" height="110" fill="url(#slab)"/><rect y="190" width="400" height="110" fill="url(#mesh)"/><use href="#frame" x="70" y="40" width="260" height="160"/>`}</svg>`;
+const NOTE='<p class="note">Drawings are placeholders. Swap in real site photos before going live.</p>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const home=()=>`
+<section class="wrap split view" id="home">
+ <div class="meta">
+  <h1 class="disp">M-INFINITY</h1><span class="dash"></span>
+  <dl><dt>Country: <span class="tan">Australia</span></dt><dt>Region:</dt><dd>Brisbane &amp; SE Queensland</dd><dt>Trade:</dt><dd>Concrete &amp; boom pump hire</dd></dl>
+  <p>We pump, place and finish concrete for builders who need the pour to go right the first time. One crew, on time, clean site.</p>
+  <div class="row"><a class="btn solid" href="#contact">Book a pour</a><a class="btn" href="#work">See our work</a></div>
+ </div>
+ <div><div class="collage" style="color:var(--ink)">${collage(0,"Brisbane")}</div>${NOTE}</div>
+</section>
+<section class="band" id="services"><div class="wrap">
+ <h2 class="disp">Services</h2>
+ <div class="svc">${SVC.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
+</div></section>
+<section class="band" id="work"><div class="wrap">
+ <h2 class="disp">Selected work</h2>
+ <div class="grid">${P.map(p=>`<a class="card" href="#${p.id}"><div class="ph">${thumb(p.tone)}</div><h3>${p.name}</h3><span class="lab">${p.type} · ${p.sub}</span></a>`).join('')}</div>
+</div></section>
+<section class="band" id="about"><div class="wrap split" style="padding-block:0;padding-inline:0">
+ <div class="meta"><h2 class="disp">About</h2><span class="dash"></span><dl><dt>Company:</dt><dd>M-INFINITY 888 Pty Ltd</dd><dt>Based:</dt><dd>Brisbane, QLD</dd></dl></div>
+ <div><p class="objective">A Brisbane concrete and boom pump team that works the way builders want a subcontractor to work: clear quotes, a confirmed time, the right plant on site, and a finish that needs no call-back.</p>
+ <p style="color:var(--taupe);max-width:36em">Every job is tracked from booking to final claim in our own job system, so site diaries, pour records and invoices line up with the builder’s paperwork.</p></div>
+</div></section>
+<section class="band" id="contact"><div class="wrap split" style="padding-block:0;padding-inline:0">
+ <div class="meta"><h2 class="disp">Contact</h2><span class="dash"></span>
+  <p>Tell us about the pour. We reply with a time and a quote, usually the same day.</p>
+  <dl><dt>Phone:</dt><dd><span class="blank" style="color:var(--taupe)">add phone number</span></dd><dt>Email:</dt><dd><span class="blank" style="color:var(--taupe)">add email</span></dd></dl></div>
+ <form id="f" novalidate>
+  <label><span class="lab">Name</span><input id="fn" name="name" autocomplete="name" required></label>
+  <label><span class="lab">Company / builder</span><input id="fc" name="company" autocomplete="organization"></label>
+  <label><span class="lab">Phone</span><input id="fp" name="phone" type="tel" autocomplete="tel" required></label>
+  <label><span class="lab">Site suburb</span><input id="fs" name="suburb"></label>
+  <label><span class="lab">Pour date</span><input id="fd" name="date" type="date"></label>
+  <label><span class="lab">Approx. volume (m³)</span><input id="fv" name="volume" inputmode="decimal"></label>
+  <label class="full"><span class="lab">Job type</span><select id="ft"><option>House slab</option><option>Footings</option><option>Driveway / paths</option><option>Suspended slab</option><option>Pump hire only</option><option>Other</option></select></label>
+  <label class="full"><span class="lab">Message</span><textarea id="fm" name="message" placeholder="Access, pump reach, anything we should know"></textarea></label>
+  <div class="full row" style="margin-top:4px"><button class="btn solid" type="submit">Send enquiry</button></div>
+  <div class="ok" id="ok" hidden></div>
+ </form>
+</div></section>`;
+
+const proj=p=>{const i=P.indexOf(p),n=P[(i+1)%P.length];return `
+<section class="wrap view" id="${p.id}">
+ <div class="split">
+  <div class="meta"><a class="lab" href="#work" style="text-decoration:none">← All work</a>
+   <h1 class="disp" style="margin-top:28px">${p.name}</h1><span class="dash"></span>
+   <dl><dt>Country: <span class="tan">Australia</span></dt><dt>Location:</dt><dd>${p.sub}</dd><dt>Project:</dt><dd>${p.type}</dd><dt>Objective:</dt></dl>
+   <p class="objective" style="margin-top:6px">${p.obj}</p>
+   <ul class="scope">${p.scope.map(s=>`<li><span>${s[0]}</span><span>${s[1]}</span></li>`).join('')}</ul>
+   <p class="note">Sample wording. Edit each project’s objective and details before publishing.</p>
+  </div>
+  <div><div class="collage" style="color:var(--ink)">${collage(p.tone,p.name)}</div>
+   <div class="gal"><div class="ph tall">${shot(p.tone,1)}</div><div class="ph">${shot(p.tone,0)}</div><div class="ph">${shot(p.tone,2)}</div></div>${NOTE}
+  </div>
+ </div>
+ <div class="next"><a class="btn" href="#contact">Book a similar pour</a><a class="btn" href="#${n.id}">Next: ${n.name} →</a></div>
+</section>`};
+
+const main=document.getElementById('main');
+const route=()=>{
+ const h=location.hash.slice(1)||'home', p=P.find(x=>x.id===h);
+ const want=p?'p:'+p.id:'home';
+ if(main.dataset.v!==want){main.innerHTML=p?proj(p):home();main.dataset.v=want;bind();if(p||h==='home')window.scrollTo(0,0)}
+ if(!p&&h!=='home'){const el=document.getElementById(h);if(el)el.scrollIntoView()}
+ document.querySelectorAll('#nav a').forEach(a=>{a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h||(!!p&&a.getAttribute('href')==='#work'))});
+};
+const bind=()=>{const f=document.getElementById('f');if(!f)return;
+ f.addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();const ok=document.getElementById('ok');
+  if(!v('fn')||!v('fp')){ok.hidden=false;ok.innerHTML='Please add your name and phone so we can call you back.';return}
+  const txt=`Pour enquiry\nName: ${v('fn')}\nCompany: ${v('fc')||'-'}\nPhone: ${v('fp')}\nSuburb: ${v('fs')||'-'}\nDate: ${v('fd')||'-'}\nVolume: ${v('fv')||'-'} m³\nJob: ${v('ft')}\n${v('fm')}`;
+  ok.hidden=false;ok.innerHTML=`<strong>Preview only.</strong> On the live site this enquiry will be emailed to M-INFINITY. Here is what would be sent:<pre>${esc(txt)}</pre><button type="button" class="btn" id="cp">Copy text</button>`;
+  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);document.getElementById('cp').textContent='Copied'}catch(_){document.getElementById('cp').textContent='Copy not allowed here'}};
+ });
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M-INFINITY FIELD DEFENDER — Site QA & Operational Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --midnight: #12192B;
+  --navy: #1B2C45;
+  --tide: #2E7B8C;
+  --tide-soft: #E5F2F5;
+  --mist: #7EA8B4;
+  --shell: #C8A87A;
+  --shell-soft: #F7F1E6;
+  --sunset: #A8522A;
+  --fog: #EDEBE5;
+  --cream: #F8F5EF;
+  --white: #FFFFFF;
+  --body: #1E2430;
+  --dim: #687385;
+  --line: #DCD8CE;
+  --green: #217A4B;
+  --green-bg: #E6F5EC;
+  --amber: #B86B11;
+  --amber-bg: #FFF3E0;
+  --red: #C93B2B;
+  --red-bg: #FDECE9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--fog);
+  color: var(--body);
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* THAI COMPANION GUIDE (Hidden by default & NEVER printed in PDF) */
+.th-guide {
+  display: none;
+  background: #FFFDF7;
+  border: 1px dashed var(--shell);
+  border-left: 4px solid var(--shell);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-size: 12.5px;
+  color: #3D3526;
+  line-height: 1.5;
+}
+.th-sub {
+  display: none;
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-size: 11.5px;
+  color: var(--sunset);
+  font-weight: 500;
+  margin-top: 2px;
+}
+body.show-th .th-guide,
+body.show-th .th-sub { display: block; }
+
+/* TOP NAVIGATION */
+.topbar {
+  background: var(--midnight);
+  color: var(--white);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--shell);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand-wrap { display: flex; align-items: center; gap: 14px; }
+.brand-badge {
+  background: var(--shell);
+  color: var(--midnight);
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+.brand-title {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.brand-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--mist);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 13px;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+.nav-btn.active {
+  background: var(--shell);
+  color: var(--midnight);
+  border-color: var(--shell);
+  font-weight: 700;
+}
+.top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn-th-toggle {
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+body.show-th .btn-th-toggle {
+  background: var(--shell);
+  color: var(--midnight);
+  border-color: var(--shell);
+  font-weight: 600;
+}
+.btn-hub {
+  text-decoration: none;
+  background: var(--navy);
+  color: var(--shell);
+  border: 1px solid var(--shell);
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.btn-print {
+  background: var(--tide);
+  color: var(--white);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ACTIVE SITE RIBBON */
+.site-ribbon {
+  background: var(--navy);
+  color: var(--white);
+  padding: 10px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 11.5px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.ribbon-items { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.ribbon-item span { color: var(--mist); margin-right: 4px; }
+.ribbon-item strong { color: var(--shell); }
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.pill-locked { background: var(--red-bg); color: var(--red); }
+.pill-ready { background: var(--green-bg); color: var(--green); }
+
+/* MAIN CONTAINER */
+.container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+.module-page { display: none; }
+.module-page.active { display: block; }
+
+/* CARDS & GRIDS */
+.card {
+  background: var(--white);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(18,25,43,0.04);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.card-title {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--midnight);
+}
+.card-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--shell-soft);
+  color: var(--sunset);
+  font-weight: 600;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 960px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+/* FORMS & INPUTS */
+.form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.form-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--navy);
+}
+.form-input, .form-select {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  background: var(--cream);
+  color: var(--body);
+}
+.form-input:focus, .form-select:focus {
+  outline: 2px solid var(--tide);
+  background: var(--white);
+}
+
+/* KPI BOXES */
+.kpi-box {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tide);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+.kpi-box.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+.kpi-box.ok { border-left-color: var(--green); background: var(--green-bg); }
+.kpi-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+.kpi-val {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--midnight);
+}
+.kpi-sub { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+
+/* CREW CARDS */
+.crew-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  background: var(--cream);
+  border-top: 3px solid var(--navy);
+}
+.crew-role {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tide);
+  text-transform: uppercase;
+}
+.crew-title { font-weight: 700; font-size: 14.5px; margin: 4px 0 6px; color: var(--midnight); }
+.crew-desc { font-size: 12.5px; color: var(--dim); margin-bottom: 10px; }
+
+/* CHECKLIST ITEMS */
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin-bottom: 8px;
+  background: var(--cream);
+  gap: 12px;
+}
+.check-row.checked {
+  background: var(--green-bg);
+  border-color: var(--green);
+}
+.check-row label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+}
+.check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+/* VISUAL REO DIAGRAMS */
+.reo-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 600px) { .reo-compare { grid-template-columns: 1fr; } }
+.reo-pane {
+  border-radius: 6px;
+  padding: 12px;
+  border: 2px solid;
+}
+.reo-pane.correct { border-color: var(--green); background: #F3FAF6; }
+.reo-pane.wrong { border-color: var(--red); background: #FDF4F2; }
+.pane-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.correct .pane-badge { background: var(--green); color: var(--white); }
+.wrong .pane-badge { background: var(--red); color: var(--white); }
+
+/* ITP ROWS */
+.itp-item {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: var(--white);
+}
+.itp-item.status-pass { border-left: 5px solid var(--green); background: #F7FCF9; }
+.itp-item.status-fail { border-left: 5px solid var(--red); background: #FEF6F5; }
+.itp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.itp-specCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+@media (max-width: 640px) { .itp-specCompare { grid-template-columns: 1fr; } }
+.spec-good {
+  background: var(--green-bg);
+  color: #134E30;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border-left: 3px solid var(--green);
+}
+.spec-bad {
+  background: var(--red-bg);
+  color: #7D1E14;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border-left: 3px solid var(--red);
+}
+.itp-btns { display: flex; gap: 6px; }
+.btn-state {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-state.pass.active { background: var(--green); color: var(--white); border-color: var(--green); }
+.btn-state.fail.active { background: var(--red); color: var(--white); border-color: var(--red); }
+
+/* TABLES */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  background: var(--midnight);
+  color: var(--white);
+  text-align: left;
+  padding: 10px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+}
+.data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.btn-action {
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  padding: 8px 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.btn-action:hover { background: var(--tide); }
+
+/* PHOTO UPLOAD BOX */
+.photo-slot {
+  border: 2px dashed var(--mist);
+  border-radius: 6px;
+  padding: 14px;
+  text-align: center;
+  background: var(--cream);
+}
+.photo-slot.uploaded {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green-bg);
+}
+.photo-preview {
+  max-width: 100%;
+  max-height: 150px;
+  margin-top: 8px;
+  border-radius: 4px;
+  display: none;
+  object-fit: cover;
+}
+
+@media print {
+  .topbar, .nav-tabs, .no-print, .th-guide, .th-sub, .btn-th-toggle { display: none !important; }
+  .module-page { display: block !important; page-break-after: always; }
+  body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #999; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR (100% OFFICIAL ENGLISH) -->
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-badge">M-888</div>
+    <div>
+      <div class="brand-title">M-INFINITY FIELD DEFENDER</div>
+      <div class="brand-sub">AS 2870 Waffle Pod &amp; Slab QA/QC · Pre-Pour ITP &amp; Back-Charge Protection</div>
+    </div>
+  </div>
+
+  <nav class="nav-tabs">
+    <button class="nav-btn active" onclick="switchTab('tab-input', this)">01 · Plan &amp; Vol Engine</button>
+    <button class="nav-btn" onclick="switchTab('tab-pour', this)">02 · Pour Card</button>
+    <button class="nav-btn" onclick="switchTab('tab-reo', this)">03 · Reo Card</button>
+    <button class="nav-btn" onclick="switchTab('tab-itp', this)">04 · ITP &amp; Lock</button>
+    <button class="nav-btn" onclick="switchTab('tab-analytics', this)">05 · Analytics &amp; Audit PDF</button>
+  </nav>
+
+  <div class="top-actions">
+    <button type="button" class="btn-th-toggle" id="btn-th-toggle" onclick="toggleThaiGuide()">🇹🇭 คู่มือไทย: ปิดอยู่</button>
+    <a href="./M-INFINITY_Hub.html" class="btn-hub">← M-ERP Hub</a>
+    <button class="btn-print" onclick="window.print()">🖨️ Print / Export PDF</button>
+  </div>
+</header>
+
+<!-- LIVE SITE SUMMARY RIBBON -->
+<div class="site-ribbon">
+  <div class="ribbon-items">
+    <div class="ribbon-item"><span>SITE:</span><strong id="rib-site">Lot 22, 81 Oatlands Ct, Wights Mountain</strong></div>
+    <div class="ribbon-item"><span>BUILDER:</span><strong id="rib-builder">Scott / Metricon Homes</strong></div>
+    <div class="ribbon-item"><span>PO#:</span><strong id="rib-po">PO-2026-022</strong></div>
+    <div class="ribbon-item"><span>PLAN REF:</span><strong id="rib-plan">Structerre #STR-8841 Rev B</strong></div>
+    <div class="ribbon-item"><span>SPEC:</span><strong id="rib-spec">Class H1 · 25 MPa / 80mm Slump · SL82</strong></div>
+    <div class="ribbon-item"><span>ORDER VOL:</span><strong id="rib-vol">42.4 m³</strong></div>
+  </div>
+  <div>
+    <span id="rib-lock-badge" class="status-pill pill-ready">🔓 HOLD POINT APPROVED (CERT-HP-2026-8841)</span>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- =====================================================================
+       PART 1: PLAN DIGITIZATION & INPUT ENGINE
+       ===================================================================== -->
+  <section id="tab-input" class="module-page active">
+    <div class="th-guide">
+      <strong>🇹🇭 คู่มือการใช้งาน (01 · Plan &amp; Volume Engine):</strong> กรอกข้อมูลจากใบ PO และแบบวิศวกรรม (AS 2870) ลงในหน้านี้เพียงครั้งเดียว ระบบจะส่งค่าไปอัปเดตใบ Pour Card, Reo Card, ITP และใบสรุป PDF ภาษาอังกฤษให้ทั้งหมดโดยอัตโนมัติ (คำอธิบายภาษาไทยทั้งหมดจะถูกซ่อนอัตโนมัติเมื่อกด Print PDF)
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Part 1: Plan Digitization &amp; Structural Input Engine</div>
+        <div style="display:flex; gap:8px;" class="no-print">
+          <button class="btn-action" onclick="loadPreset('H1')">Load Preset: Class H1</button>
+          <button class="btn-action" onclick="loadPreset('M')">Load Preset: Class M</button>
+          <button class="btn-action" style="background:var(--green);" onclick="saveSiteData()">💾 Save to Browser</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Site Meta Data -->
+        <div>
+          <h4 style="margin-bottom:12px; color:var(--tide); font-family:'DM Mono',monospace;">A. SITE &amp; PURCHASE ORDER METADATA</h4>
+          <div class="form-group">
+            <label class="form-label">Site Address / Lot Number</label>
+            <span class="th-sub">ที่อยู่หน้างานและเลขแปลง</span>
+            <input type="text" id="in-address" class="form-input" value="Lot 22, 81 Oatlands Ct, Wights Mountain" oninput="syncAll()">
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Builder / Principal Contractor</label>
+              <span class="th-sub">ชื่อบริษัทผู้รับเหมาหลัก (Builder)</span>
+              <input type="text" id="in-builder" class="form-input" value="Scott / Metricon Homes" oninput="syncAll()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Purchase Order (PO #)</label>
+              <span class="th-sub">เลขใบสั่งจ้าง (PO Number)</span>
+              <input type="text" id="in-po" class="form-input" value="PO-2026-022" oninput="syncAll()">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">PO Contract Value ($ AUD ex GST)</label>
+              <span class="th-sub">มูลค่างานตามใบ PO (ไม่รวม GST)</span>
+              <input type="number" id="in-poval" class="form-input" value="28450" step="100" oninput="syncAll()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Site Supervisor Contact</label>
+              <span class="th-sub">ชื่อและเบอร์ติดต่อโฟร์แมนผู้รับเหมาหลัก</span>
+              <input type="text" id="in-supervisor" class="form-input" value="Dave (0412-888-339)" oninput="syncAll()">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Engineering Plan Reference</label>
+              <span class="th-sub">เลขที่แบบวิศวกรรมโครงสร้าง</span>
+              <input type="text" id="in-planref" class="form-input" value="Structerre #STR-8841" oninput="syncAll()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Revision Issue</label>
+              <span class="th-sub">ฉบับแก้ไขล่าสุดที่ใช้ก่อสร้างจริง</span>
+              <input type="text" id="in-planrev" class="form-input" value="Rev B (Issued For Construction)" oninput="syncAll()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Structural Variables -->
+        <div>
+          <h4 style="margin-bottom:12px; color:var(--tide); font-family:'DM Mono',monospace;">B. AS 2870 STRUCTURAL VARIABLES</h4>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label">Site Class (AS 2870)</label>
+              <span class="th-sub">ชั้นดินตามแบบ</span>
+              <select id="in-class" class="form-select" onchange="syncAll()">
+                <option value="S">Class S (Stable)</option>
+                <option value="M">Class M (Moderate)</option>
+                <option value="H1" selected>Class H1 (High 1)</option>
+                <option value="H2">Class H2 (High 2)</option>
+                <option value="P">Class P (Problem Site)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Concrete Strength</label>
+              <span class="th-sub">กำลังอัดคอนกรีต</span>
+              <select id="in-mpa" class="form-select" onchange="syncAll()">
+                <option value="20 MPa">20 MPa (Standard)</option>
+                <option value="25 MPa" selected>25 MPa (Class H1/H2)</option>
+                <option value="32 MPa">32 MPa (High Spec/Coastal)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Slump</label>
+              <span class="th-sub">ค่าความยุบตัวปูน</span>
+              <select id="in-slump" class="form-select" onchange="syncAll()">
+                <option value="80 mm" selected>80 mm (Standard Slab)</option>
+                <option value="100 mm">100 mm (Pumped Slab)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Top Reinforcement Mesh</label>
+              <span class="th-sub">เบอร์ตะแกรงเหล็กแผงบน</span>
+              <select id="in-mesh" class="form-select" onchange="syncAll()">
+                <option value="SL72">SL72 (7mm @ 200mm)</option>
+                <option value="SL82" selected>SL82 (8mm @ 200mm)</option>
+                <option value="SL92">SL92 (9mm @ 200mm)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Edge Beam &amp; Rib Steel Schedule</label>
+              <span class="th-sub">สเปกเหล็กคานขอบและซี่คาน</span>
+              <input type="text" id="in-beamsteel" class="form-input" value="3L11TM Trench Mesh + 2-N16 Bars" oninput="syncAll()">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Concrete Cover (Top / Bottom)</label>
+              <span class="th-sub">ระยะลูกปูนหนุนเหล็ก (บน/ล่าง)</span>
+              <select id="in-cover" class="form-select" onchange="syncAll()">
+                <option value="Top 25 mm / Bottom 30 mm">Top 25 mm / Bottom 30 mm (On Membrane)</option>
+                <option value="Top 25 mm / Bottom 40 mm" selected>Top 25 mm / Bottom 40 mm (External/Ground)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Minimum Lap Splice</label>
+              <span class="th-sub">ระยะทาบเหล็กขั้นต่ำ</span>
+              <select id="in-lap" class="form-select" onchange="syncAll()">
+                <option value="Mesh 500 mm (2 Pitch) / Bar 600 mm" selected>Mesh 500 mm / Bar 600 mm</option>
+                <option value="Mesh 600 mm / Bar 600 mm">All 600 mm Minimum</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOLUME CALCULATOR ENGINE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Concrete Volume Take-Off Calculator (Slab + Beams + Piers + Allowance)</div>
+        <span class="card-tag">Order Precision Engine</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="form-group">
+          <label class="form-label">1. Total Slab Area (m²)</label>
+          <span class="th-sub">พื้นที่สแลบรวม (ตร.ม.)</span>
+          <input type="number" id="vol-area" class="form-input" value="245" step="1" oninput="syncAll()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Topping Thickness (mm)</label>
+          <span class="th-sub">ความหนาแผ่นพื้นบน (มม.)</span>
+          <input type="number" id="vol-thick" class="form-input" value="100" step="5" oninput="syncAll()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">2. Edge Beams &amp; Ribs (m³)</label>
+          <span class="th-sub">ปริมาตรคานขอบและซี่คาน</span>
+          <input type="number" id="vol-beams" class="form-input" value="11.8" step="0.1" oninput="syncAll()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">3. Bored Piers / Footings (m³)</label>
+          <span class="th-sub">ปริมาตรหลุมเข็มเจาะและฐานราก</span>
+          <input type="number" id="vol-piers" class="form-input" value="3.2" step="0.1" oninput="syncAll()">
+        </div>
+      </div>
+
+      <div class="grid-4" style="align-items:center; margin-top:8px;">
+        <div class="form-group">
+          <label class="form-label">4. Overbreak / Wastage Allowance</label>
+          <span class="th-sub">เปอร์เซ็นต์เผื่อปูนสูญเสีย/หลุมบาน</span>
+          <select id="vol-waste-pct" class="form-select" onchange="syncAll()">
+            <option value="5">5% (Standard Pod Slab)</option>
+            <option value="7" selected>7% (Recommended Allowance)</option>
+            <option value="10">10% (Deep Piers / Reactive Soil)</option>
+          </select>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Net Theoretical Volume</div>
+          <div class="kpi-val" id="out-net-vol">39.50 m³</div>
+          <div class="kpi-sub" id="out-top-sub">Topping: 24.5 m³ + Beams/Piers: 15.0 m³</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-lbl">Overbreak / Wastage Buffer</div>
+          <div class="kpi-val" id="out-waste-vol">+2.77 m³</div>
+          <div class="kpi-sub">Prevents final truck short-load</div>
+        </div>
+        <div class="kpi-box ok">
+          <div class="kpi-lbl">Recommended Concrete Order</div>
+          <div class="kpi-val" id="out-order-vol">42.4 m³</div>
+          <div class="kpi-sub">Rounded up to 0.2 m³ batch increment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODULE 1: POUR CARD
+       ===================================================================== -->
+  <section id="tab-pour" class="module-page">
+    <div class="th-guide">
+      <strong>🇹🇭 คู่มือการใช้งาน (02 · Pour Card — ใบคุมวันเทปูน):</strong> ใช้แบ่งหน้าที่ช่าง 4 ตำแหน่ง เช็กลิสต์ Go/No-Go ก่อนโทรปล่อยรถโม่ และบันทึกเวลาที่รถโม่มาถึง/เทเสร็จ เพื่อใช้เป็นหลักฐานป้องกันโรงแพลนท์คิดค่าเสียเวลารถรอ (Waiting Time / Demurrage)
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Module 1: Pour Card — Concrete Pour Day Management</div>
+        <span class="card-tag">1. Financial &amp; Order Summary</span>
+      </div>
+      <div class="grid-4">
+        <div class="kpi-box">
+          <div class="kpi-lbl">PO Contract Value (ex GST)</div>
+          <div class="kpi-val" id="pc-poval">$28,450</div>
+          <div class="kpi-sub">Lump Sum Scope (Prep + Pour)</div>
+        </div>
+        <div class="kpi-box ok">
+          <div class="kpi-lbl">Total Volume Ordered</div>
+          <div class="kpi-val" id="pc-ordervol">42.4 m³</div>
+          <div class="kpi-sub" id="pc-spec-sub">25 MPa · Slump 80 mm · SL82</div>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">Plant-to-Site Travel (Mins)</label>
+          <span class="th-sub">เวลาวิ่งจากแพลนท์ถึงไซต์งาน (นาที)</span>
+          <input type="number" id="pc-travel" class="form-input" value="25" oninput="syncAll()">
+          <small style="color:var(--dim); font-size:11px;">AS 1379 Discharge Limit: &lt; 90 mins from batching</small>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">Target Truck Spacing</label>
+          <span class="th-sub">ระยะห่างการปล่อยรถโม่แต่ละคัน</span>
+          <input type="text" id="pc-spacing" class="form-input" value="20 Mins Spacing (6 Loads)">
+          <small style="color:var(--dim); font-size:11px;">Avoids &gt;45 min truck demurrage charges</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Crew Position Assignment -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">2. Crew Position Assignment (4 Core Pour Zones)</div>
+        <span class="card-tag">Site Crew Accountability</span>
+      </div>
+      <div class="grid-4">
+        <div class="crew-card">
+          <div class="crew-role">ROLE A · HOSE / DISCHARGE</div>
+          <div class="crew-title">Pump Hose &amp; Slab Depth</div>
+          <div class="crew-desc">Control pump hose placement; fill edge beams &amp; ribs first before 100mm topping; prevent mesh displacement.</div>
+          <div class="th-sub" style="margin-bottom:6px;">คุมสายปั๊ม ไล่เทคานก่อนปูหน้าสแลบ ระวังเหยียบตะแกรงเหล็กจม</div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Assigned Operator</label>
+            <input type="text" class="form-input" value="Aek (Hose Lead)">
+          </div>
+        </div>
+        <div class="crew-card">
+          <div class="crew-role">ROLE B · SCREED / FOLLOW</div>
+          <div class="crew-title">Screed &amp; Laser Level Control</div>
+          <div class="crew-desc">Operate screed bar with laser receiver to maintain exact finished floor level (FFL) tolerances across all zones.</div>
+          <div class="th-sub" style="margin-bottom:6px;">ปาดปูนควบคู่ตัวรับสัญญาณเลเซอร์ คุมระดับความสูงตามแบบ</div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Assigned Operator</label>
+            <input type="text" class="form-input" value="Boy (Laser Screed)">
+          </div>
+        </div>
+        <div class="crew-card">
+          <div class="crew-role">ROLE C · EDGE / FORMWORK</div>
+          <div class="crew-title">Edges, Rebates &amp; Formwork</div>
+          <div class="crew-desc">Vibrate perimeter beams, form wet-area/garage step-downs, and monitor formwork alignment under load.</div>
+          <div class="th-sub" style="margin-bottom:6px;">จี้วายเบรเตอร์ขอบคาน เก็บแนวดรอปห้องน้ำ และเช็กไม้แบบโก่ง</div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Assigned Operator</label>
+            <input type="text" class="form-input" value="Ton (Edges &amp; Step-Downs)">
+          </div>
+        </div>
+        <div class="crew-card">
+          <div class="crew-role">ROLE D · FLOAT / SUPPORT</div>
+          <div class="crew-title">Bull Float, Curing &amp; Trucks</div>
+          <div class="crew-desc">Bull float surface, apply aliphatic alcohol/curing spray, verify delivery dockets, and coordinate truck staging.</div>
+          <div class="th-sub" style="margin-bottom:6px;">ลงเกรียงปั่นหน้าปูน ฉีดน้ำยาบ่ม เช็กตั๋วปูน และประสานรถโม่</div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Assigned Operator</label>
+            <input type="text" class="form-input" value="Max (Float &amp; Marshal)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Go / No-Go Checklist -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">3. Pre-Pour Go / No-Go Gate (Before Calling First Concrete Truck)</div>
+        <span id="gonogo-badge" class="status-pill pill-ready">✅ GO — CLEARED TO CALL CONCRETE</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="check-row checked">
+            <label><input type="checkbox" class="gonogo-chk" checked onchange="updateGoNoGo()"> 1. Formwork braced, level &amp; dimensionally verified</label>
+          </div>
+          <div class="check-row checked">
+            <label><input type="checkbox" class="gonogo-chk" checked onchange="updateGoNoGo()"> 2. Steel reinforcement passed Engineer Hold Point inspection</label>
+          </div>
+          <div class="check-row checked">
+            <label><input type="checkbox" class="gonogo-chk" checked onchange="updateGoNoGo()"> 3. Sand blinding, 0.2mm vapour barrier &amp; waffle pods secured</label>
+          </div>
+        </div>
+        <div>
+          <div class="check-row checked">
+            <label><input type="checkbox" class="gonogo-chk" checked onchange="updateGoNoGo()"> 4. Clear agitator truck access &amp; washout area prepared</label>
+          </div>
+          <div class="check-row checked">
+            <label><input type="checkbox" class="gonogo-chk" checked onchange="updateGoNoGo()"> 5. Concrete boom pump outriggers stabilized &amp; primed</label>
+          </div>
+          <div class="check-row checked">
+            <label><input type="checkbox" class="gonogo-chk" checked onchange="updateGoNoGo()"> 6. Weather radar checked (no heavy rain within 4-hour window)</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Site Log & Actuals -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">4. Concrete Delivery Docket Log &amp; Truck Waiting Tracker</div>
+        <button class="btn-action no-print" onclick="addTruckRow()">+ Add Truck Load</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="truck-table">
+          <thead>
+            <tr>
+              <th>Load / Docket #</th>
+              <th>Arrived</th>
+              <th>Pour Start</th>
+              <th>Finished</th>
+              <th>Left Site</th>
+              <th>Total Time On-Site</th>
+              <th>Ordered (m³)</th>
+              <th>Placed (m³)</th>
+              <th>Returned (m³)</th>
+            </tr>
+          </thead>
+          <tbody id="truck-tbody">
+            <tr>
+              <td><input type="text" class="form-input" value="Truck #1 (DK-901)" style="width:130px;"></td>
+              <td><input type="time" class="form-input t-arr" value="06:30" onchange="calcTrucks()"></td>
+              <td><input type="time" class="form-input t-start" value="06:38" onchange="calcTrucks()"></td>
+              <td><input type="time" class="form-input t-fin" value="07:02" onchange="calcTrucks()"></td>
+              <td><input type="time" class="form-input t-left" value="07:10" onchange="calcTrucks()"></td>
+              <td class="t-wait" style="font-family:'DM Mono',monospace; font-weight:700;">40 mins (OK)</td>
+              <td><input type="number" class="form-input t-ord" value="7.4" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+              <td><input type="number" class="form-input t-plc" value="7.4" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+              <td><input type="number" class="form-input t-ret" value="0.0" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="form-input" value="Truck #2 (DK-904)" style="width:130px;"></td>
+              <td><input type="time" class="form-input t-arr" value="06:55" onchange="calcTrucks()"></td>
+              <td><input type="time" class="form-input t-start" value="07:05" onchange="calcTrucks()"></td>
+              <td><input type="time" class="form-input t-fin" value="07:28" onchange="calcTrucks()"></td>
+              <td><input type="time" class="form-input t-left" value="07:35" onchange="calcTrucks()"></td>
+              <td class="t-wait" style="font-family:'DM Mono',monospace; font-weight:700;">40 mins (OK)</td>
+              <td><input type="number" class="form-input t-ord" value="7.0" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+              <td><input type="number" class="form-input t-plc" value="7.0" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+              <td><input type="number" class="form-input t-ret" value="0.0" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="kpi-box">
+          <div class="kpi-lbl">Total Logged Ordered</div>
+          <div class="kpi-val" id="log-tot-ord">14.4 m³</div>
+        </div>
+        <div class="kpi-box ok">
+          <div class="kpi-lbl">Total Actual Volume Placed</div>
+          <div class="kpi-val" id="log-tot-plc">14.4 m³</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-lbl">Total Concrete Returned</div>
+          <div class="kpi-val" id="log-tot-ret">0.0 m³</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODULE 2: REO CARD
+       ===================================================================== -->
+  <section id="tab-reo" class="module-page">
+    <div class="th-guide">
+      <strong>🇹🇭 คู่มือการใช้งาน (03 · Reo Card — คู่มือวางเหล็กแบบภาพ):</strong> แสดงภาพเปรียบเทียบการวางเหล็กที่ถูกต้อง (CORRECT) กับจุดที่ผิด (WRONG) ทั้ง 4 จุดสำคัญตามมาตรฐาน AS 2870 เพื่อให้ทีมช่างดูหน้างานก่อนเรียกวิศวกรมาตรวจ
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Module 2: Reo Card — Visual Reinforcement &amp; Defect Prevention Guide (AS 2870)</div>
+        <span class="card-tag" id="reo-spec-tag">Active Spec: SL82 · Top 25mm / Bottom 40mm · Lap 500/600mm</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Detail 1: Edge Beam -->
+        <div class="card" style="margin-bottom:0; background:var(--cream);">
+          <div class="card-title" style="font-size:14px;">1. Edge Beam (EB1 / EB2) — Bottom Trench Mesh Chairing</div>
+          <p style="font-size:12.5px; color:var(--dim); margin-top:4px;">Bottom trench mesh must be supported on 30–40mm bar chairs. Never lay steel directly on the plastic membrane.</p>
+          <div class="th-sub">ต้องหนุนขารองให้เหล็กคานขอบลอยสูง 30–40 mm ห้ามวางเหล็กแนบพลาสติกเด็ดขาด</div>
+          <div class="reo-compare">
+            <div class="reo-pane correct">
+              <span class="pane-badge">✓ CORRECT</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <rect x="10" y="15" width="200" height="90" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <polyline points="10,105 210,105" stroke="#185FA5" stroke-width="4"/>
+                <line x1="20" y1="32" x2="200" y2="32" stroke="#217A4B" stroke-width="3"/>
+                <line x1="25" y1="82" x2="195" y2="82" stroke="#217A4B" stroke-width="4"/>
+                <circle cx="40" cy="82" r="4" fill="#12192B"/><circle cx="110" cy="82" r="4" fill="#12192B"/><circle cx="180" cy="82" r="4" fill="#12192B"/>
+                <path d="M35,103 L40,84 L45,103 M175,103 L180,84 L185,103" stroke="#12192B" stroke-width="2" fill="none"/>
+                <text x="18" y="28" font-size="9" fill="#12192B" font-weight="bold">Top Cover 25mm</text>
+                <text x="48" y="97" font-size="9" fill="#217A4B" font-weight="bold">Chaired 40mm Cover ✓</text>
+              </svg>
+            </div>
+            <div class="reo-pane wrong">
+              <span class="pane-badge">✗ WRONG (REJECTED)</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <rect x="10" y="15" width="200" height="90" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <polyline points="10,105 210,105" stroke="#185FA5" stroke-width="4"/>
+                <line x1="25" y1="102" x2="195" y2="102" stroke="#C93B2B" stroke-width="4"/>
+                <circle cx="40" cy="102" r="4" fill="#C93B2B"/><circle cx="110" cy="102" r="4" fill="#C93B2B"/><circle cx="180" cy="102" r="4" fill="#C93B2B"/>
+                <text x="24" y="75" font-size="9.5" fill="#C93B2B" font-weight="bold">✗ Resting on Plastic Membrane</text>
+                <text x="24" y="88" font-size="8.5" fill="#C93B2B">Zero bottom concrete cover</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail 2: Step Downs -->
+        <div class="card" style="margin-bottom:0; background:var(--cream);">
+          <div class="card-title" style="font-size:14px;">2. Step Downs (Wet Areas / Alfresco / Garage Rebates)</div>
+          <p style="font-size:12.5px; color:var(--dim); margin-top:4px;">Fold top mesh in a continuous Z-profile across step-downs or install Z-bars. Never cut mesh discontinuous at steps.</p>
+          <div class="th-sub">แนวดรอปห้องน้ำ/โรงรถต้องพับตะแกรงเป็นรูปตัว Z ต่อเนื่องกัน ห้ามตัดแผงเหล็กขาด</div>
+          <div class="reo-compare">
+            <div class="reo-pane correct">
+              <span class="pane-badge">✓ CORRECT (Z-FOLD)</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <polygon points="10,45 105,45 105,25 210,25 210,100 10,100" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <polyline points="20,62 95,62 120,42 200,42" fill="none" stroke="#217A4B" stroke-width="3.5"/>
+                <text x="20" y="85" font-size="9" fill="#217A4B" font-weight="bold">✓ Continuous Z-Bent Mesh</text>
+              </svg>
+            </div>
+            <div class="reo-pane wrong">
+              <span class="pane-badge">✗ WRONG (CUT MESH)</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <polygon points="10,45 105,45 105,25 210,25 210,100 10,100" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <line x1="20" y1="62" x2="98" y2="62" stroke="#C93B2B" stroke-width="3.5"/>
+                <line x1="112" y1="42" x2="200" y2="42" stroke="#C93B2B" stroke-width="3.5"/>
+                <circle cx="105" cy="52" r="10" fill="none" stroke="#C93B2B" stroke-width="2" stroke-dasharray="2,2"/>
+                <text x="20" y="85" font-size="9" fill="#C93B2B" font-weight="bold">✗ Discontinuous — Cracks at Step</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail 3: Corner L-Bars -->
+        <div class="card" style="margin-bottom:0; background:var(--cream);">
+          <div class="card-title" style="font-size:14px;">3. Corner L-Bars (500×500) &amp; Re-Entrant Diagonal Bars</div>
+          <p style="font-size:12.5px; color:var(--dim); margin-top:4px;">Install 500×500mm L-bars top &amp; bottom at footing corners, plus 1-N12 diagonal bar at all re-entrant corners.</p>
+          <div class="th-sub">มุมคานต้องใส่เหล็กฉาก L-Bar 500×500 ทั้งบน-ล่าง และใส่เหล็กทะแยง 1-N12 ทุกมุมใน</div>
+          <div class="reo-compare">
+            <div class="reo-pane correct">
+              <span class="pane-badge">✓ CORRECT</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <polygon points="25,15 200,15 200,55 75,55 75,110 25,110" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <polyline points="42,95 42,32 145,32" fill="none" stroke="#217A4B" stroke-width="3.5"/>
+                <line x1="50" y1="80" x2="115" y2="35" stroke="#A8522A" stroke-width="3"/>
+                <text x="80" y="75" font-size="9" fill="#217A4B" font-weight="bold">✓ 500x500 L-Bars (T&amp;B)</text>
+                <text x="80" y="88" font-size="9" fill="#A8522A" font-weight="bold">✓ 1-N12 Diagonal Bar</text>
+              </svg>
+            </div>
+            <div class="reo-pane wrong">
+              <span class="pane-badge">✗ WRONG</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <polygon points="25,15 200,15 200,55 75,55 75,110 25,110" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <line x1="42" y1="95" x2="42" y2="32" stroke="#C93B2B" stroke-width="3"/>
+                <line x1="42" y1="32" x2="145" y2="32" stroke="#C93B2B" stroke-width="3"/>
+                <text x="80" y="78" font-size="9" fill="#C93B2B" font-weight="bold">✗ Butt-jointed / Missing N12</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail 4: Internal Piers -->
+        <div class="card" style="margin-bottom:0; background:var(--cream);">
+          <div class="card-title" style="font-size:14px;">4. Internal Bored Piers — Two-Way 1-N12 Over Pier Head</div>
+          <p style="font-size:12.5px; color:var(--dim); margin-top:4px;">Place two-way 1-N12 bars over internal pier heads and blow out all loose spoil from pier base/top.</p>
+          <div class="th-sub">วางเหล็ก 1-N12 ขวางกากบาท 2 ทางเหนือหัวเข็ม และเป่าเศษดินหัวเข็มให้สะอาด</div>
+          <div class="reo-compare">
+            <div class="reo-pane correct">
+              <span class="pane-badge">✓ CORRECT</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <rect x="75" y="55" width="70" height="55" fill="#D0D7E1" stroke="#1B2C45" stroke-width="2"/>
+                <rect x="15" y="20" width="190" height="35" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <line x1="35" y1="45" x2="185" y2="45" stroke="#217A4B" stroke-width="3.5"/>
+                <circle cx="95" cy="40" r="3.5" fill="#A8522A"/><circle cx="125" cy="40" r="3.5" fill="#A8522A"/>
+                <text x="26" y="15" font-size="9" fill="#217A4B" font-weight="bold">✓ 2-Way 1-N12 + Clean Pier Head</text>
+              </svg>
+            </div>
+            <div class="reo-pane wrong">
+              <span class="pane-badge">✗ WRONG</span>
+              <svg viewBox="0 0 220 120" width="100%" height="110">
+                <rect x="75" y="55" width="70" height="55" fill="#D0D7E1" stroke="#1B2C45" stroke-width="2"/>
+                <rect x="15" y="20" width="190" height="35" fill="#E2E6EC" stroke="#1B2C45" stroke-width="2"/>
+                <ellipse cx="110" cy="55" rx="32" ry="6" fill="#8A5A36"/>
+                <text x="26" y="15" font-size="9" fill="#C93B2B" font-weight="bold">✗ Loose Spoil / Missing N12 Tie</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODULE 3: ITP - INSPECTION & TEST PLAN
+       ===================================================================== -->
+  <section id="tab-itp" class="module-page">
+    <div class="th-guide">
+      <strong>🇹🇭 คู่มือการใช้งาน (04 · ITP &amp; Evidence Lock):</strong> ตรวจเช็ก 9 ข้อก่อนเทปูน อัปโหลดรูปถ่าย Before/During/After และกรอกเลขใบรับรองวิศวกร (Certifier Reference) เพื่อปลดล็อกปุ่มอนุมัติสั่งปูน
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Module 3: Pre-Pour Inspection &amp; Test Plan (ITP Checklist)</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="itp-progress-lbl" class="card-tag">9 / 9 Passed</span>
+          <button class="btn-action no-print" onclick="markAllITP('pass')">Pass All</button>
+        </div>
+      </div>
+
+      <h4 style="margin: 8px 0 12px; color:var(--navy); font-family:'DM Mono',monospace;">STAGE 1: GROUND, CONTROLLED FILL &amp; BORED PIERS (4 CHECKPOINTS)</h4>
+      <div id="itp-stage1"></div>
+
+      <h4 style="margin: 20px 0 12px; color:var(--navy); font-family:'DM Mono',monospace;">STAGE 2: WAFFLE PODS, REINFORCEMENT &amp; SERVICES (5 CHECKPOINTS)</h4>
+      <div id="itp-stage2"></div>
+    </div>
+
+    <!-- SIGN-OFF & EVIDENCE LOCK -->
+    <div class="card" id="evidence-lock-card">
+      <div class="card-header">
+        <div class="card-title">Hold Point Sign-Off &amp; Digital Evidence Lock</div>
+        <span class="card-tag">Back-Charge Protection Gate</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="photo-slot uploaded" id="slot-before">
+          <div style="font-weight:700; color:var(--navy);">📸 1. BEFORE (Subgrade, Piers &amp; Vapour Barrier)</div>
+          <div style="font-size:11.5px; color:var(--dim); margin:4px 0 8px;">Status: <strong id="lbl-before" style="color:var(--green);">Verified Ready</strong></div>
+          <input type="file" accept="image/*" class="no-print" onchange="handlePhoto(this, 'before')" style="font-size:11px; max-width:100%;">
+          <img id="img-before" class="photo-preview" alt="Before Photo">
+        </div>
+        <div class="photo-slot uploaded" id="slot-during">
+          <div style="font-weight:700; color:var(--navy);">📸 2. DURING (Pods, Reo Chairs, L-Bars &amp; Laps)</div>
+          <div style="font-size:11.5px; color:var(--dim); margin:4px 0 8px;">Status: <strong id="lbl-during" style="color:var(--green);">Verified Ready</strong></div>
+          <input type="file" accept="image/*" class="no-print" onchange="handlePhoto(this, 'during')" style="font-size:11px; max-width:100%;">
+          <img id="img-during" class="photo-preview" alt="During Photo">
+        </div>
+        <div class="photo-slot uploaded" id="slot-after">
+          <div style="font-weight:700; color:var(--navy);">📸 3. AFTER (Certifier Sign-Off &amp; Finished Pour)</div>
+          <div style="font-size:11.5px; color:var(--dim); margin:4px 0 8px;">Status: <strong id="lbl-after" style="color:var(--green);">Verified Ready</strong></div>
+          <input type="file" accept="image/*" class="no-print" onchange="handlePhoto(this, 'after')" style="font-size:11px; max-width:100%;">
+          <img id="img-after" class="photo-preview" alt="After Photo">
+        </div>
+      </div>
+
+      <div class="grid-3" style="align-items:end;">
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">Certifier Reference / Hold Point Approval #</label>
+          <input type="text" id="in-cert-ref" class="form-input" value="CERT-HP-2026-8841" placeholder="Enter RPEQ / Certifier Ref..." oninput="evaluateLock()">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">Inspector / Supervisor Sign-Off</label>
+          <input type="text" id="in-cert-name" class="form-input" value="RPEQ Certifier / M-Infinity QA" oninput="evaluateLock()">
+        </div>
+        <div>
+          <button id="btn-unlock-pour" onclick="triggerApproveOrder()" style="width:100%; padding:11px; border:none; border-radius:5px; font-weight:700; font-size:13px; cursor:pointer; background:var(--green); color:var(--white);">
+            ✅ HOLD POINT APPROVED — LOCK EVIDENCE
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PART 3: ANALYTICS & INSIGHTS + AUDIT TRAIL
+       ===================================================================== -->
+  <section id="tab-analytics" class="module-page">
+    <div class="th-guide">
+      <strong>🇹🇭 คู่มือการใช้งาน (05 · Analytics &amp; Audit PDF):</strong> สรุปเปอร์เซ็นต์ปูนสูญเสีย (Material Variance) สถิติจุดที่ช่างมักลืม และใบรับรองหลักฐานดิจิทัลภาษาอังกฤษ กดปุ่ม <code>Print / Export PDF</code> เพื่อเซฟเป็นไฟล์ PDF แนบใบวางบิลได้เลย
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Part 3: Material Variance, Defect Analytics &amp; Audit Trail</div>
+        <span class="card-tag">QA Intelligence</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="kpi-box">
+          <div class="kpi-lbl">Average Material Variance</div>
+          <div class="kpi-val" id="an-variance">+6.2%</div>
+          <div class="kpi-sub">Within 5–7% target band for Class H1</div>
+        </div>
+        <div class="kpi-box warn">
+          <div class="kpi-lbl">Top Pre-Pour Defect Intercepted</div>
+          <div class="kpi-val" style="font-size:18px;">Corner L-Bars &amp; 25mm Top Cover</div>
+          <div class="kpi-sub">Auto-flagged on next crew job card</div>
+        </div>
+        <div class="kpi-box ok">
+          <div class="kpi-lbl">Back-Charge Protection Dossier</div>
+          <div class="kpi-val" id="an-audit-status">100% VERIFIED</div>
+          <div class="kpi-sub">Ready to attach to Builder Tax Invoice</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-bottom:10px; color:var(--navy); font-family:'DM Mono',monospace;">1. CONCRETE MATERIAL VARIANCE BY SITE CLASS</h4>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Site Class</th>
+                <th>Completed Slabs</th>
+                <th>Plan Vol (m³)</th>
+                <th>Actual Vol (m³)</th>
+                <th>Avg Wastage</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Class M</strong></td>
+                <td>14 Jobs</td>
+                <td>512.0 m³</td>
+                <td>536.5 m³</td>
+                <td>+4.8%</td>
+                <td><span class="status-pill pill-ready">Optimal</span></td>
+              </tr>
+              <tr>
+                <td><strong>Class H1</strong></td>
+                <td>19 Jobs</td>
+                <td>748.0 m³</td>
+                <td>794.4 m³</td>
+                <td>+6.2%</td>
+                <td><span class="status-pill pill-ready">On Target</span></td>
+              </tr>
+              <tr>
+                <td><strong>Class H2 / P</strong></td>
+                <td>6 Jobs</td>
+                <td>264.0 m³</td>
+                <td>288.8 m³</td>
+                <td>+9.4%</td>
+                <td><span class="status-pill pill-locked">Pier Overbreak</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom:10px; color:var(--navy); font-family:'DM Mono',monospace;">2. PRE-POUR DEFECT FREQUENCY (RECTIFIED PRIOR TO POUR)</h4>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ITP Inspection Item</th>
+                <th>Rectified Pre-Pour</th>
+                <th>Automated Next-Job Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SL82 Top Cover 25 mm Chair Spacing</td>
+                <td>8 Occurrences (100% Fixed)</td>
+                <td>Mandatory Role C Pre-Check</td>
+              </tr>
+              <tr>
+                <td>Re-entrant 1-N12 &amp; Corner L-Bars 500×500</td>
+                <td>6 Occurrences (100% Fixed)</td>
+                <td>Mandatory Corner Photo Proof</td>
+              </tr>
+              <tr>
+                <td>Bored Pier Base Cleanout</td>
+                <td>5 Occurrences (100% Fixed)</td>
+                <td>Stage 1 Hold Point Alert</td>
+              </tr>
+              <tr>
+                <td>Z-Fold Mesh at Wet Area Step-Downs</td>
+                <td>4 Occurrences (100% Fixed)</td>
+                <td>Visual Reo Card Highlight</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT TRAIL SUMMARY CERTIFICATE -->
+    <div class="card" style="border:2px solid var(--midnight); background:var(--cream);">
+      <div class="card-header">
+        <div class="card-title">Official Pre-Pour QA &amp; Back-Charge Protection Certificate</div>
+        <button class="btn-print no-print" onclick="window.print()">📄 Export Official PDF Certificate</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <div class="kpi-lbl">SITE &amp; CONTRACT REFERENCE</div>
+          <div id="aud-site" style="font-weight:700;">Lot 22, 81 Oatlands Ct, Wights Mountain</div>
+          <div id="aud-po" style="font-size:12.5px; color:var(--dim);">PO-2026-022 · Builder: Scott / Metricon Homes</div>
+        </div>
+        <div>
+          <div class="kpi-lbl">ENGINEERING &amp; CERTIFIER APPROVAL</div>
+          <div id="aud-cert" style="font-weight:700; color:var(--green);">CERT-HP-2026-8841 (Approved)</div>
+          <div id="aud-plan" style="font-size:12.5px; color:var(--dim);">Structerre #STR-8841 Rev B</div>
+        </div>
+        <div>
+          <div class="kpi-lbl">QA VERIFICATION &amp; TIMESTAMP</div>
+          <div id="aud-time" style="font-family:'DM Mono',monospace; font-weight:700;">2026-10-24 AEST</div>
+          <div style="font-size:12.5px; color:var(--dim);">ITP 9/9 Passed · 3 Stage Photos Locked</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const itpItemsData = [
+  {
+    id: 's1_1', stage: 1,
+    title: '1.1 Topsoil Stripping (100 mm min) & Subgrade Compaction',
+    th: 'ลอกหน้าดิน/หญ้าออกอย่างน้อย 100 mm และบดอัดพื้นดินเดิมให้แน่น',
+    correct: 'CORRECT: Strip vegetation/topsoil >=100mm and compact subgrade to uniform bearing capacity.',
+    wrong: 'WRONG: Placing sand blinding over grass, roots, or uncompacted loose topsoil.',
+    status: 'pass'
+  },
+  {
+    id: 's1_2', stage: 1,
+    title: '1.2 Controlled Fill Compaction (Max 150 mm Lifts)',
+    th: 'การบดอัดชั้นดินถม (ห้ามถมหนาเกิน 150 mm ต่อการบดอัด 1 ชั้น)',
+    correct: 'CORRECT: Compact controlled fill in layers not exceeding 150mm per lift with compaction verification.',
+    wrong: 'WRONG: End-dumping deep fill >150mm in a single uncompacted layer.',
+    status: 'pass'
+  },
+  {
+    id: 's1_3', stage: 1,
+    title: '1.3 Bored Piers Founded in Natural Bearing Soil & Cleaned Out',
+    th: 'ก้นหลุมเข็มแตะชั้นดินแข็งตามแบบ และเป่าทำความสะอาดเศษดินหัวเข็ม',
+    correct: 'CORRECT: Excavate piers to specified depth into natural founding material; clean loose spoil from base.',
+    wrong: 'WRONG: Leaving loose collapsed soil, mud, or water pooled at bottom of pier holes.',
+    status: 'pass'
+  },
+  {
+    id: 's1_4', stage: 1,
+    title: '1.4 20 mm Sand Blinding & 0.2 mm High-Impact Vapour Barrier (Taped & Turned Up)',
+    th: 'ปูทรายปรับระดับ 20 mm และปูพลาสติกกันชื้น 0.2 mm ติดเทปรอยทาบและพับยกขอบรอบด้าน',
+    correct: 'CORRECT: Level 20mm sand blinding; lay 0.2mm membrane with 200mm taped laps and perimeter turn-up.',
+    wrong: 'WRONG: Torn membrane, untaped pipe penetrations, or missing edge turn-up.',
+    status: 'pass'
+  },
+  {
+    id: 's2_1', stage: 2,
+    title: '2.1 Waffle Pod Alignment, Rib Spacers & 100 mm Garage Step-Down Rebate',
+    th: 'วางแผงโฟมพอดแนวตรง ใส่ตัวกั้นระยะร่องคาน และเว้นจุดร่นขอบโรงรถ 100 mm',
+    correct: 'CORRECT: Align pods straight with spacers maintaining full rib width and exact 100mm garage rebate.',
+    wrong: 'WRONG: Crooked pods narrowing internal ribs or incorrect garage step-down width.',
+    status: 'pass'
+  },
+  {
+    id: 's2_2', stage: 2,
+    title: '2.2 Top Mesh Chaired to Achieve 25 mm Top Concrete Cover',
+    th: 'หนุนลูกปูน/ขารองตะแกรงเหล็ก SL82 ให้ได้ระยะหุ้มคอนกรีตด้านบน 25 mm',
+    correct: 'CORRECT: Support SL82 top mesh on approved chairs @ <=800mm centres achieving 25mm top cover.',
+    wrong: 'WRONG: Mesh sagging onto pods or protruding too close to finished slab surface.',
+    status: 'pass'
+  },
+  {
+    id: 's2_3', stage: 2,
+    title: '2.3 Reinforcement Lap Splices (500 mm Mesh / 600 mm Trench Mesh & Bars)',
+    th: 'วัดระยะทาบเหล็ก 500 mm (ตะแกรง 2 ช่องเต็ม) และ 600 mm (เหล็กเส้น/คาน)',
+    correct: 'CORRECT: Minimum 500mm (2 full pitches) lap for SL mesh and >=600mm lap for trench mesh/deformed bars.',
+    wrong: 'WRONG: Short laps (<500mm) or overlapping only flying wire ends.',
+    status: 'pass'
+  },
+  {
+    id: 's2_4', stage: 2,
+    title: '2.4 Re-Entrant Corner 1-N12 Diagonal Bars & 500×500 Corner L-Bars',
+    th: 'ติดตั้งเหล็กเสริมมุมทะแยง 1-N12 ทุกมุมใน และใส่ Corner L-Bars 500×500 ทั้งชั้นบน-ล่าง',
+    correct: 'CORRECT: Install 1-N12x1200 diagonal tie bar at all re-entrant corners and 500x500 L-bars top & bottom.',
+    wrong: 'WRONG: Omitting diagonal corner bars or butt-jointing beam steel at intersections.',
+    status: 'pass'
+  },
+  {
+    id: 's2_5', stage: 2,
+    title: '2.5 Plumbing Penetrations Lagged & Box-Outs / Pods Secured Against Floatation',
+    th: 'ช่างประปายืนยันตำแหน่งท่อ หุ้มโฟมท่อ และยึดกล่องบล็อก/โฟมไม่ให้ลอยตัวตอนเทปูน',
+    correct: 'CORRECT: All underslab pipes lagged & taped; pods and wet-area box-outs firmly staked against uplift.',
+    wrong: 'WRONG: Unsecured pods or box-outs that float during concrete placement and vibration.',
+    status: 'pass'
+  }
+];
+
+const photoState = { before: true, during: true, after: true };
+
+function toggleThaiGuide() {
+  document.body.classList.toggle('show-th');
+  const on = document.body.classList.contains('show-th');
+  document.getElementById('btn-th-toggle').textContent = on
+    ? '🇹🇭 คู่มือไทย: เปิดอยู่ (ซ่อนเวลาพิมพ์)'
+    : '🇹🇭 คู่มือไทย: ปิดอยู่';
+}
+
+function renderITP() {
+  const s1 = document.getElementById('itp-stage1');
+  const s2 = document.getElementById('itp-stage2');
+  s1.innerHTML = '';
+  s2.innerHTML = '';
+
+  itpItemsData.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'itp-item status-' + item.status;
+    div.innerHTML = `
+      <div class="itp-top">
+        <div>
+          <div style="font-weight:700; color:var(--midnight);">${item.title}</div>
+          <div class="th-sub">${item.th}</div>
+        </div>
+        <div class="itp-btns no-print">
+          <button class="btn-state pass ${item.status === 'pass' ? 'active' : ''}" onclick="setITP('${item.id}', 'pass')">✓ PASS</button>
+          <button class="btn-state fail ${item.status === 'fail' ? 'active' : ''}" onclick="setITP('${item.id}', 'fail')">✗ DEFECT</button>
+        </div>
+      </div>
+      <div class="itp-specCompare">
+        <div class="spec-good">✓ ${item.correct}</div>
+        <div class="spec-bad">✗ ${item.wrong}</div>
+      </div>
+    `;
+    if (item.stage === 1) s1.appendChild(div);
+    else s2.appendChild(div);
+  });
+  evaluateLock();
+}
+
+function setITP(id, status) {
+  const found = itpItemsData.find(x => x.id === id);
+  if (found) found.status = status;
+  renderITP();
+}
+
+function markAllITP(status) {
+  itpItemsData.forEach(x => x.status = status);
+  renderITP();
+}
+
+function handlePhoto(input, slotKey) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = document.getElementById('img-' + slotKey);
+      img.src = e.target.result;
+      img.style.display = 'block';
+      photoState[slotKey] = true;
+      document.getElementById('slot-' + slotKey).classList.add('uploaded');
+      document.getElementById('lbl-' + slotKey).textContent = 'Photo Locked ✓';
+      evaluateLock();
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+function evaluateLock() {
+  const passedCount = itpItemsData.filter(x => x.status === 'pass').length;
+  const totalCount = itpItemsData.length;
+  document.getElementById('itp-progress-lbl').textContent = `${passedCount} / ${totalCount} Passed`;
+
+  const certRef = document.getElementById('in-cert-ref').value.trim();
+  const allPhotos = photoState.before && photoState.during && photoState.after;
+  const unlocked = (passedCount === totalCount) && certRef.length > 0 && allPhotos;
+
+  const ribBadge = document.getElementById('rib-lock-badge');
+  const btn = document.getElementById('btn-unlock-pour');
+
+  if (unlocked) {
+    ribBadge.className = 'status-pill pill-ready';
+    ribBadge.textContent = `🔓 HOLD POINT APPROVED (${certRef})`;
+    btn.style.background = 'var(--green)';
+    btn.disabled = false;
+    btn.textContent = '✅ HOLD POINT APPROVED — LOCK EVIDENCE';
+    document.getElementById('aud-cert').textContent = `${certRef} (Approved)`;
+    document.getElementById('aud-cert').style.color = 'var(--green)';
+  } else {
+    ribBadge.className = 'status-pill pill-locked';
+    ribBadge.textContent = `🔒 HOLD POINT LOCKED (ITP ${passedCount}/${totalCount})`;
+    btn.style.background = 'var(--red)';
+    btn.disabled = true;
+    btn.textContent = '🔒 CONCRETE ORDER LOCKED — COMPLETE ITP & CERTIFIER REF';
+    document.getElementById('aud-cert').textContent = 'Pending Hold Point Approval';
+    document.getElementById('aud-cert').style.color = 'var(--red)';
+  }
+}
+
+function triggerApproveOrder() {
+  alert('Hold Point Approval & QA Evidence Locked! Click "Print / Export PDF" to save the official English Back-Charge Protection Dossier.');
+}
+
+function syncAll() {
+  const addr = document.getElementById('in-address').value;
+  const builder = document.getElementById('in-builder').value;
+  const po = document.getElementById('in-po').value;
+  const poval = parseFloat(document.getElementById('in-poval').value || 0);
+  const planref = document.getElementById('in-planref').value;
+  const planrev = document.getElementById('in-planrev').value;
+  const sclass = document.getElementById('in-class').value;
+  const mpa = document.getElementById('in-mpa').value;
+  const slump = document.getElementById('in-slump').value;
+  const mesh = document.getElementById('in-mesh').value;
+  const cover = document.getElementById('in-cover').value;
+  const lap = document.getElementById('in-lap').value;
+
+  const area = parseFloat(document.getElementById('vol-area').value || 0);
+  const thick = parseFloat(document.getElementById('vol-thick').value || 100);
+  const beams = parseFloat(document.getElementById('vol-beams').value || 0);
+  const piers = parseFloat(document.getElementById('vol-piers').value || 0);
+  const wastePct = parseFloat(document.getElementById('vol-waste-pct').value || 7);
+
+  const toppingVol = area * (thick / 1000.0);
+  const netVol = toppingVol + beams + piers;
+  const wasteVol = netVol * (wastePct / 100.0);
+  const rawOrder = netVol + wasteVol;
+  const roundedOrder = (Math.ceil(rawOrder * 5) / 5).toFixed(1);
+
+  document.getElementById('out-net-vol').textContent = netVol.toFixed(2) + ' m³';
+  document.getElementById('out-top-sub').textContent = `Topping: ${toppingVol.toFixed(1)} m³ + Beams/Piers: ${(beams + piers).toFixed(1)} m³`;
+  document.getElementById('out-waste-vol').textContent = '+' + wasteVol.toFixed(2) + ' m³';
+  document.getElementById('out-order-vol').textContent = roundedOrder + ' m³';
+
+  document.getElementById('rib-site').textContent = addr;
+  document.getElementById('rib-builder').textContent = builder;
+  document.getElementById('rib-po').textContent = po;
+  document.getElementById('rib-plan').textContent = `${planref} (${planrev})`;
+  document.getElementById('rib-spec').textContent = `Class ${sclass} · ${mpa} / ${slump} · ${mesh}`;
+  document.getElementById('rib-vol').textContent = roundedOrder + ' m³';
+
+  document.getElementById('pc-poval').textContent = '$' + poval.toLocaleString();
+  document.getElementById('pc-ordervol').textContent = roundedOrder + ' m³';
+  document.getElementById('pc-spec-sub').textContent = `${mpa} · Slump ${slump} · ${mesh}`;
+
+  document.getElementById('reo-spec-tag').textContent = `Active Spec: ${mesh} · ${cover} · ${lap}`;
+
+  document.getElementById('aud-site').textContent = addr;
+  document.getElementById('aud-po').textContent = `${po} · Builder: ${builder}`;
+  document.getElementById('aud-plan').textContent = `${planref} (${planrev})`;
+}
+
+function updateGoNoGo() {
+  const chks = document.querySelectorAll('.gonogo-chk');
+  let allOk = true;
+  chks.forEach(c => {
+    const row = c.closest('.check-row');
+    if (c.checked) row.classList.add('checked');
+    else {
+      row.classList.remove('checked');
+      allOk = false;
+    }
+  });
+  const badge = document.getElementById('gonogo-badge');
+  if (allOk) {
+    badge.className = 'status-pill pill-ready';
+    badge.textContent = '✅ GO — CLEARED TO CALL CONCRETE';
+  } else {
+    badge.className = 'status-pill pill-locked';
+    badge.textContent = '🛑 NO-GO — HOLD CONCRETE DISPATCH';
+  }
+}
+
+function timeToMins(t) {
+  if (!t || !t.includes(':')) return 0;
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function calcTrucks() {
+  const rows = document.querySelectorAll('#truck-tbody tr');
+  let totOrd = 0, totPlc = 0, totRet = 0;
+  rows.forEach(r => {
+    const arr = timeToMins(r.querySelector('.t-arr').value);
+    const left = timeToMins(r.querySelector('.t-left').value);
+    const waitCell = r.querySelector('.t-wait');
+    if (left >= arr && arr > 0) {
+      const diff = left - arr;
+      if (diff > 45) {
+        waitCell.textContent = `${diff} mins (⚠️ >45m Demurrage Risk)`;
+        waitCell.style.color = 'var(--red)';
+      } else {
+        waitCell.textContent = `${diff} mins (OK)`;
+        waitCell.style.color = 'var(--green)';
+      }
+    }
+    totOrd += parseFloat(r.querySelector('.t-ord').value || 0);
+    totPlc += parseFloat(r.querySelector('.t-plc').value || 0);
+    totRet += parseFloat(r.querySelector('.t-ret').value || 0);
+  });
+  document.getElementById('log-tot-ord').textContent = totOrd.toFixed(1) + ' m³';
+  document.getElementById('log-tot-plc').textContent = totPlc.toFixed(1) + ' m³';
+  document.getElementById('log-tot-ret').textContent = totRet.toFixed(1) + ' m³';
+}
+
+function addTruckRow() {
+  const tbody = document.getElementById('truck-tbody');
+  const idx = tbody.children.length + 1;
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input type="text" class="form-input" value="Truck #${idx} (DK-90${idx+3})" style="width:130px;"></td>
+    <td><input type="time" class="form-input t-arr" value="07:30" onchange="calcTrucks()"></td>
+    <td><input type="time" class="form-input t-start" value="07:38" onchange="calcTrucks()"></td>
+    <td><input type="time" class="form-input t-fin" value="08:00" onchange="calcTrucks()"></td>
+    <td><input type="time" class="form-input t-left" value="08:05" onchange="calcTrucks()"></td>
+    <td class="t-wait" style="font-family:'DM Mono',monospace; font-weight:700;">35 mins (OK)</td>
+    <td><input type="number" class="form-input t-ord" value="7.0" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+    <td><input type="number" class="form-input t-plc" value="7.0" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+    <td><input type="number" class="form-input t-ret" value="0.0" step="0.2" style="width:75px;" oninput="calcTrucks()"></td>
+  `;
+  tbody.appendChild(tr);
+  calcTrucks();
+}
+
+function loadPreset(type) {
+  if (type === 'H1') {
+    document.getElementById('in-address').value = 'Lot 22, 81 Oatlands Ct, Wights Mountain';
+    document.getElementById('in-builder').value = 'Scott / Metricon Homes';
+    document.getElementById('in-po').value = 'PO-2026-022';
+    document.getElementById('in-poval').value = '28450';
+    document.getElementById('in-class').value = 'H1';
+    document.getElementById('in-mpa').value = '25 MPa';
+    document.getElementById('in-mesh').value = 'SL82';
+    document.getElementById('vol-area').value = '245';
+    document.getElementById('vol-beams').value = '11.8';
+    document.getElementById('vol-piers').value = '3.2';
+  } else {
+    document.getElementById('in-address').value = 'Lot 108, Stanwood Rd, Highvale';
+    document.getElementById('in-builder').value = 'Plantation Homes';
+    document.getElementById('in-po').value = 'PO-2026-031';
+    document.getElementById('in-poval').value = '21900';
+    document.getElementById('in-class').value = 'M';
+    document.getElementById('in-mpa').value = '20 MPa';
+    document.getElementById('in-mesh').value = 'SL72';
+    document.getElementById('vol-area').value = '195';
+    document.getElementById('vol-beams').value = '8.4';
+    document.getElementById('vol-piers').value = '1.6';
+  }
+  syncAll();
+}
+
+function saveSiteData() {
+  const payload = {
+    address: document.getElementById('in-address').value,
+    builder: document.getElementById('in-builder').value,
+    po: document.getElementById('in-po').value,
+    poval: document.getElementById('in-poval').value,
+    planref: document.getElementById('in-planref').value,
+    planrev: document.getElementById('in-planrev').value,
+    sclass: document.getElementById('in-class').value,
+    mpa: document.getElementById('in-mpa').value,
+    slump: document.getElementById('in-slump').value,
+    mesh: document.getElementById('in-mesh').value,
+    area: document.getElementById('vol-area').value,
+    beams: document.getElementById('vol-beams').value,
+    piers: document.getElementById('vol-piers').value
+  };
+  localStorage.setItem('minfinity_field_defender', JSON.stringify(payload));
+  alert('Site configuration saved to browser!');
+}
+
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll('.module-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btnEl.classList.add('active');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderITP();
+  syncAll();
+  calcTrucks();
+});
+</script>
+</body>
+</html>

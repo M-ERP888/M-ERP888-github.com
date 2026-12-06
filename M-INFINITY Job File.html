@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M-INFINITY Job File — 11-Stage Operations Dossier</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#12192B; --ink-2:#3D4658; --ink-3:#717A8A;
+  --ground:#FBF9F5; --surface:#FFFFFF; --surface-2:#F3F0E9;
+  --line:#DDD8CC; --line-2:#B5AE9E;
+  --tide:#1F6070; --tide-ink:#FFFFFF; --tide-soft:#DEEAED;
+  --shell:#8A6E44; --shell-soft:#F1E8D8;
+  --sunset:#9C4A24; --sunset-soft:#F8E5DB;
+  --ok:#3E6B44; --ok-soft:#E2EDE3;
+  --masthead:#12192B; --masthead-ink:#FBF9F5;
+  --rail:236px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#EDEAE2; --ink-2:#BCB6A8; --ink-3:#8C8577;
+    --ground:#0E1420; --surface:#161E2C; --surface-2:#1D2636;
+    --line:#2B3444; --line-2:#414B5D;
+    --tide:#63B2C4; --tide-ink:#0E1420; --tide-soft:#14313A;
+    --shell:#CBAA72; --shell-soft:#2C2617;
+    --sunset:#DB8557; --sunset-soft:#331A10;
+    --ok:#7DB385; --ok-soft:#17281A;
+    --masthead:#060A12; --masthead-ink:#EDEAE2;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#EDEAE2; --ink-2:#BCB6A8; --ink-3:#8C8577;
+  --ground:#0E1420; --surface:#161E2C; --surface-2:#1D2636;
+  --line:#2B3444; --line-2:#414B5D;
+  --tide:#63B2C4; --tide-ink:#0E1420; --tide-soft:#14313A;
+  --shell:#CBAA72; --shell-soft:#2C2617;
+  --sunset:#DB8557; --sunset-soft:#331A10;
+  --ok:#7DB385; --ok-soft:#17281A;
+  --masthead:#060A12; --masthead-ink:#EDEAE2;
+}
+
+/* ---- shell ---- */
+.wrap{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0;
+  max-width:1240px;margin:0 auto;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+
+/* ---- rail ---- */
+.rail{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:26px 18px 40px;
+  border-right:1px solid var(--line);background:var(--ground)}
+@media (max-width:900px){.rail{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}}
+.rail .mark{font-family:Archivo,sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.05}
+.rail .mark span{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:9px;
+  letter-spacing:.19em;text-transform:uppercase;color:var(--ink-3);margin-top:7px}
+.rail nav{margin-top:22px;display:flex;flex-direction:column;gap:1px}
+.rail a{display:flex;gap:9px;align-items:baseline;padding:5px 8px;border-radius:3px;
+  text-decoration:none;color:var(--ink-2);font-size:12.5px;line-height:1.32;border-left:2px solid transparent}
+.rail a b{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;color:var(--ink-3);flex:none;width:20px}
+.rail a:hover{background:var(--surface-2);color:var(--ink)}
+.rail a.on{background:var(--tide-soft);color:var(--ink);border-left-color:var(--tide)}
+.rail a.on b{color:var(--tide)}
+.rail a:focus-visible{outline:2px solid var(--tide);outline-offset:1px}
+.rail .tip{margin-top:22px;padding:10px 11px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:3px;font-size:11px;line-height:1.45;color:var(--ink-2)}
+.rail .tip kbd{font-family:"IBM Plex Mono",monospace;font-size:10px;background:var(--surface);
+  border:1px solid var(--line-2);border-radius:2px;padding:1px 4px}
+
+/* ---- main ---- */
+main{padding:26px 30px 90px;min-width:0}
+@media (max-width:900px){main{padding:20px 18px 60px}}
+
+/* masthead */
+.mast{background:var(--masthead);color:var(--masthead-ink);padding:22px 24px;border-radius:3px}
+.mast h1{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(24px,4vw,34px);
+  letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+.mast .kick{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;opacity:.66;margin-bottom:9px}
+.mast p{margin:11px 0 0;font-size:14px;line-height:1.5;opacity:.84;max-width:62ch}
+
+/* live job strip */
+.live{margin-top:14px;border:1px solid var(--line);background:var(--surface);border-radius:3px;overflow:hidden}
+.live .lh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:8px 14px;background:var(--tide-soft);border-bottom:1px solid var(--line)}
+.live .lh strong{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--tide)}
+.live .lh em{font-style:normal;font-size:11.5px;color:var(--ink-2)}
+.live dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+.live div{padding:9px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.live dt{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.live dd{margin:0;font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  font-variant-numeric:tabular-nums;line-height:1.3}
+
+/* section */
+section{margin-top:30px;scroll-margin-top:14px}
+.sh{display:flex;gap:14px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:9px}
+.sh .num{font-family:Archivo,sans-serif;font-weight:800;font-size:30px;line-height:.9;
+  letter-spacing:-.03em;color:var(--tide);flex:none;font-variant-numeric:tabular-nums}
+.sh .tt{flex:1;min-width:0}
+.sh h2{margin:0;font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.015em;line-height:1.14}
+.sh .meta{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);margin-top:5px}
+.lede{margin:11px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink-2);max-width:66ch}
+
+/* gate bar */
+.gate{margin-top:11px;display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line-2);border-radius:3px;overflow:hidden}
+.gate div{flex:1 1 200px;padding:7px 12px;border-right:1px solid var(--line);background:var(--surface)}
+.gate div:last-child{border-right:0}
+.gate span{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.gate p{margin:0;font-size:12.5px;line-height:1.35}
+.gate .stop{background:var(--sunset-soft)}
+.gate .stop span{color:var(--sunset)}
+
+/* form block */
+.form{margin-top:14px;border:1px solid var(--line);background:var(--surface);border-radius:3px;overflow:hidden}
+.form > h3{margin:0;padding:7px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-2)}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.rows > div{padding:9px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rows label{display:block;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.val{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.35}
+.f{display:block;border-bottom:1.5px solid var(--line-2);height:19px}
+.f.sm{height:16px}
+ul.ck li small.ruled{border-bottom:1.5px solid var(--line-2);height:18px;margin-top:6px}
+.rows > div .f + .f{margin-top:12px}
+
+/* checklist */
+ul.ck{list-style:none;margin:0;padding:0}
+ul.ck li{display:flex;gap:10px;align-items:flex-start;padding:7px 14px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.42}
+ul.ck li:last-child{border-bottom:0}
+ul.ck li::before{content:"";flex:none;width:14px;height:14px;margin-top:3px;
+  border:1.5px solid var(--line-2);border-radius:2px;background:var(--surface)}
+ul.ck li.hold::before{border-color:var(--sunset);border-width:2px;background:var(--sunset-soft)}
+ul.ck li b{font-weight:600}
+ul.ck li .who{margin-left:auto;flex:none;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding-left:12px;white-space:nowrap}
+ul.ck li small{display:block;color:var(--ink-3);font-size:11.5px;line-height:1.4;margin-top:2px}
+
+/* stage */
+.stage{border-bottom:1px solid var(--line)}
+.stage:last-child{border-bottom:0}
+.stage > h4{margin:0;padding:8px 14px;background:var(--surface-2);display:flex;gap:10px;align-items:baseline;
+  border-bottom:1px solid var(--line)}
+.stage > h4 em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--tide);flex:none}
+.stage > h4 span{font-family:"IBM Plex Sans",sans-serif;font-size:13.5px;font-weight:600;letter-spacing:0}
+.stage > h4 .lead{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+
+/* table */
+.tw{overflow-x:auto;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+th{text-align:left;padding:7px 10px;background:var(--surface-2);border-bottom:1px solid var(--line-2);
+  font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;font-weight:600}
+td{padding:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);height:27px}
+td:last-child,th:last-child{border-right:0}
+td.pre{font-family:"IBM Plex Mono",monospace;font-size:11.5px;padding:6px 10px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;background:var(--surface-2)}
+
+/* note */
+.note{margin-top:12px;border-left:3px solid var(--shell);background:var(--shell-soft);
+  padding:10px 14px;font-size:13px;line-height:1.5;border-radius:0 3px 3px 0}
+.note.stop{border-left-color:var(--sunset);background:var(--sunset-soft)}
+.note strong{font-weight:600}
+.note p{margin:0}
+.note p + p{margin-top:6px}
+
+/* sign */
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.sign > div{padding:12px 14px 9px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sign .line{border-bottom:1.5px solid var(--ink);height:38px}
+.sign .cap{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+
+footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-3);line-height:1.7}
+
+@media print{
+  :root{--ground:#fff;--surface:#fff}
+  body{font-size:9.6pt}
+  .rail,.rail *{display:none!important}
+  .wrap{display:block;max-width:none}
+  main{padding:0}
+  section{break-inside:auto;break-before:page;margin-top:0;padding-top:8mm}
+  section:first-of-type{break-before:auto}
+  .form,.gate,.note,.stage{break-inside:avoid}
+  .mast{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<aside class="rail">
+  <div class="mark">M‑INFINITY 888<span>Job File · v1.0</span></div>
+  <nav id="nav">
+    <a href="#s0"><b>00</b>How this file works</a>
+    <a href="#s1"><b>01</b>Job Card</a>
+    <a href="#s2"><b>02</b>Scope &amp; exclusions</a>
+    <a href="#s3"><b>03</b>Pre‑start compliance</a>
+    <a href="#s4"><b>04</b>Job Instruction</a>
+    <a href="#s5"><b>05</b>ITP — hold points</a>
+    <a href="#s6"><b>06</b>Pour Card</a>
+    <a href="#s7"><b>07</b>Docket log</a>
+    <a href="#s8"><b>08</b>Variation register</a>
+    <a href="#s9"><b>09</b>Site diary &amp; delays</a>
+    <a href="#s10"><b>10</b>Handover &amp; sign‑off</a>
+    <a href="#s11"><b>11</b>Cost close‑out</a>
+  </nav>
+  <div class="tip">Search this file with <kbd>Ctrl</kbd>+<kbd>F</kbd> — every field is labelled.<br><br>
+  Print to get the whole pack on A4; each section starts a new page.</div>
+</aside>
+
+<main>
+
+<div class="mast">
+  <div class="kick">M‑Infinity 888 Pty Ltd · Concrete &amp; boom pump · QBCC 728980</div>
+  <h1>Job File</h1>
+  <p>One file per job, from the client's order to the last dollar counted. Each section is a gate:
+  it names what must already be true before it starts, and what it releases. Nothing downstream begins
+  until the section above it is signed.</p>
+</div>
+
+<div class="live">
+  <div class="lh"><strong>Live job — filled example</strong><em>Replace these values when you open a new job file</em></div>
+  <dl>
+    <div><dt>Job no.</dt><dd>JOB‑2026‑001</dd></div>
+    <div><dt>Client</dt><dd>Patt</dd></div>
+    <div><dt>Site</dt><dd>30 Ridgeview Pl, Woombye</dd></div>
+    <div><dt>Quote</dt><dd>Q‑0001 + V‑01</dd></div>
+    <div><dt>Contract value</dt><dd>$34,375 inc GST</dd></div>
+    <div><dt>Pour date</dt><dd>Fri 4 Sep 2026</dd></div>
+  </dl>
+</div>
+
+<!-- 00 -->
+<section id="s0">
+  <div class="sh"><div class="num">00</div><div class="tt">
+    <h2>How this file works</h2>
+    <div class="meta">Read once · then never again</div></div></div>
+  <p class="lede">Every job that has gone wrong went wrong the same way: work started before the paperwork
+  behind it existed. This file makes that impossible to do by accident. Open it at the top and work down.</p>
+
+  <div class="form">
+    <h3>The one rule</h3>
+    <ul class="ck">
+      <li><b>If the section above is not signed, the section below does not start.</b>
+        <small>Not "we'll do it later". Not "he said it's fine". Signed, or stopped.</small></li>
+      <li><b>Anything not written in §2 is a variation.</b>
+        <small>It goes in §8 and is signed <em>before</em> the work is done — not invoiced afterwards.</small></li>
+      <li><b>Every load of concrete has a photographed docket in §7.</b>
+        <small>No docket, no proof of volume, no proof of mix, no defence if the slab is questioned.</small></li>
+      <li><b>The file closes at §11, not at the last pour.</b>
+        <small>A job you never costed is a price you cannot set next time.</small></li>
+    </ul>
+  </div>
+
+  <div class="form">
+    <h3>Naming &amp; filing</h3>
+    <div class="rows">
+      <div><label>Job number format</label><div class="val">JOB‑YYYY‑NNN</div></div>
+      <div><label>Folder name</label><div class="val">JOB‑YYYY‑NNN_Client_Suburb</div></div>
+      <div><label>Lives in</label><div class="val">SharePoint · 02_Quotes_Invoice</div></div>
+      <div><label>Photos folder</label><div class="val">…_Photos / by date</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="s1">
+  <div class="sh"><div class="num">01</div><div class="tt">
+    <h2>Job Card</h2>
+    <div class="meta">Doc JC · Owner: Mambo · Opened the day the deposit clears</div></div></div>
+  <p class="lede">The master record. Every other document in this file quotes the job number on this card.
+  If this card is not filled, the job does not exist yet — no orders, no bookings, no crew.</p>
+
+  <div class="gate">
+    <div><span>Opens after</span><p>Signed contract + deposit received</p></div>
+    <div><span>Releases</span><p>Purchase orders, scheduling, crew booking</p></div>
+  </div>
+
+  <div class="form">
+    <h3>Identification</h3>
+    <div class="rows">
+      <div><label>Job number</label><div class="f"></div></div>
+      <div><label>Date opened</label><div class="f"></div></div>
+      <div><label>Client name</label><div class="f"></div></div>
+      <div><label>Client type</label><div class="f"></div></div>
+      <div><label>Contact — phone</label><div class="f"></div></div>
+      <div><label>Contact — email</label><div class="f"></div></div>
+      <div><label>Site address</label><div class="f"></div></div>
+      <div><label>Lot / plan</label><div class="f"></div></div>
+      <div><label>Builder / head contractor</label><div class="f"></div></div>
+      <div><label>Site supervisor + mobile</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="form">
+    <h3>Commercial</h3>
+    <div class="rows">
+      <div><label>Quote no. / revision</label><div class="f"></div></div>
+      <div><label>Contract type</label><div class="f"></div></div>
+      <div><label>Contract value ex GST</label><div class="f"></div></div>
+      <div><label>GST</label><div class="f"></div></div>
+      <div><label>Contract value inc GST</label><div class="f"></div></div>
+      <div><label>Deposit % / amount</label><div class="f"></div></div>
+      <div><label>Deposit received — date</label><div class="f"></div></div>
+      <div><label>Paid into account</label><div class="f"></div></div>
+      <div><label>Payment terms</label><div class="f"></div></div>
+      <div><label>Retention / defects period</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="note stop"><p><strong>Two things that must match before this card is signed.</strong>
+  The entity named on the quote must be the entity named on the bank account. And the reply‑to email
+  printed on the quote must be a mailbox someone opens every day. A mismatch in either one is what makes
+  a real invoice look like a scam.</p></div>
+
+  <div class="form">
+    <h3>Technical</h3>
+    <div class="rows">
+      <div><label>Works type</label><div class="f"></div></div>
+      <div><label>Engineer / drawing set</label><div class="f"></div></div>
+      <div><label>Drawing issue on site</label><div class="f"></div></div>
+      <div><label>Site classification (AS 2870)</label><div class="f"></div></div>
+      <div><label>Concrete grade(s)</label><div class="f"></div></div>
+      <div><label>Slump / finish</label><div class="f"></div></div>
+      <div><label>Reinforcement</label><div class="f"></div></div>
+      <div><label>Estimated volume m³</label><div class="f"></div></div>
+      <div><label>Placement method</label><div class="f"></div></div>
+      <div><label>Number of pours</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="form">
+    <h3>Programme</h3>
+    <div class="rows">
+      <div><label>Site prep starts</label><div class="f"></div></div>
+      <div><label>Set‑out complete</label><div class="f"></div></div>
+      <div><label>Reo complete</label><div class="f"></div></div>
+      <div><label>Engineer inspection booked</label><div class="f"></div></div>
+      <div><label>Pour date(s)</label><div class="f"></div></div>
+      <div><label>Handover target</label><div class="f"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <div class="sh"><div class="num">02</div><div class="tt">
+    <h2>Scope, exclusions &amp; assumptions</h2>
+    <div class="meta">Doc SC · Copied word‑for‑word from the signed quote</div></div></div>
+  <p class="lede">Copy this straight from the accepted quote — do not paraphrase it. This page is what the
+  crew reads when someone on site asks for "just a little bit extra", and it is what decides whether that
+  request is included or a variation.</p>
+
+  <div class="form">
+    <h3>Included in the contract price</h3>
+    <ul class="ck">
+      <li><div class="f"></div></li><li><div class="f"></div></li><li><div class="f"></div></li>
+      <li><div class="f"></div></li><li><div class="f"></div></li><li><div class="f"></div></li>
+      <li><div class="f"></div></li><li><div class="f"></div></li>
+    </ul>
+  </div>
+
+  <div class="form">
+    <h3>Expressly excluded</h3>
+    <ul class="ck">
+      <li><div class="f"></div></li><li><div class="f"></div></li><li><div class="f"></div></li>
+      <li><div class="f"></div></li><li><div class="f"></div></li><li><div class="f"></div></li>
+    </ul>
+  </div>
+
+  <div class="form">
+    <h3>Assumptions the price depends on</h3>
+    <ul class="ck">
+      <li>Clear, unobstructed access for trucks, pump and machinery to every work area <span class="who">Access</span></li>
+      <li>Ground excavatable to the required depth without rock breaking <span class="who">Ground</span></li>
+      <li>Underground services located, marked and clear of all works <span class="who">Services</span></li>
+      <li>Existing concrete referenced for dowelling is sound and suitable <span class="who">Existing</span></li>
+      <li>Ordinary weather, standard working hours <span class="who">Time</span></li>
+      <li><div class="f"></div></li>
+    </ul>
+  </div>
+
+  <div class="note"><p><strong>How to answer "can you just do a bit more?"</strong> Neither yes nor no.
+  The answer is: <em>"I'll price it and get it to you in writing today — as soon as you sign it we'll do it."</em>
+  That keeps the relationship and the money.</p></div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <div class="sh"><div class="num">03</div><div class="tt">
+    <h2>Pre‑start compliance</h2>
+    <div class="meta">Doc PS · Must be complete before any tool touches the site</div></div></div>
+  <p class="lede">These are the items that stop a job dead if they are missing — not because the work is
+  wrong, but because we were not allowed to be there. Check them once, at the start, and date them.</p>
+
+  <div class="gate">
+    <div><span>Opens after</span><p>Job Card signed</p></div>
+    <div><span>Releases</span><p>Site prep, excavation, ordering</p></div>
+    <div class="stop"><span>Blocks if missing</span><p>Everything. No exceptions.</p></div>
+  </div>
+
+  <div class="form">
+    <h3>Licensing &amp; contract</h3>
+    <ul class="ck">
+      <li>QBCC licence current and covers this scope <small>Check the expiry date, not just the number. Concreting, and piering if applicable.</small><span class="who">Date ____</span></li>
+      <li>Written contract in place of the correct class for the contract value <small>Residential work over $3,300 in QLD is a regulated contract under Sch 1B of the QBCC Act — a signed quote is not the same thing.</small><span class="who">Date ____</span></li>
+      <li>Consumer Building Guide given to the owner before signing <small>Residential clients only.</small><span class="who">Date ____</span></li>
+      <li>Deposit taken is within the legal cap for the contract level <small>Confirm the current cap with QBCC for the contract value before invoicing the deposit.</small><span class="who">Date ____</span></li>
+      <li>QBCC home warranty premium paid where required <span class="who">Date ____</span></li>
+      <li>Public &amp; product liability current · certificate on file <span class="who">Exp ____</span></li>
+      <li>Plant &amp; equipment insurance current — pump included <span class="who">Exp ____</span></li>
+      <li>Workers comp / personal accident cover current <span class="who">Exp ____</span></li>
+    </ul>
+  </div>
+
+  <div class="form">
+    <h3>Site &amp; safety</h3>
+    <ul class="ck">
+      <li class="hold">Dial Before You Dig lodged — 1100 — plans on site <small>Before any excavation, piering or pegging. Print the response and keep it in this file.</small><span class="who">Ref ____</span></li>
+      <li class="hold">SWMS prepared and signed by everyone on site <small>Excavation, piering, concrete pumping, working near retaining walls.</small><span class="who">All crew</span></li>
+      <li>Overhead powerlines checked — clearance confirmed for boom and truck arms <span class="who">Mambo</span></li>
+      <li>Retaining walls identified — no load within the wall's zone of influence <small>Keep heavy plant and full bins back at least the height of the wall from behind it.</small><span class="who">Mambo</span></li>
+      <li>Erosion &amp; sediment control in place — silt fence, stockpiles covered <span class="who">Crew</span></li>
+      <li>Washout point agreed and contained — never to stormwater <span class="who">Pump op.</span></li>
+      <li>Neighbour notice issued where noise or access affects them <span class="who">Date ____</span></li>
+      <li>Skip bin position agreed — clear of the pour, clear of the pump, collectable afterwards <span class="who">Mambo</span></li>
+      <li>First aid kit, water, shade and toilet available <span class="who">Crew</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <div class="sh"><div class="num">04</div><div class="tt">
+    <h2>Job Instruction</h2>
+    <div class="meta">Doc JI · Print this one · Goes to the crew, on site, on paper</div></div></div>
+  <p class="lede">The template. Five stages, each with one named lead — the point is that everybody on site
+  can see who decides what, without asking. Fill it the day before, hand it out at the start, collect it at
+  the end with the actuals written on it.</p>
+
+  <div class="gate">
+    <div><span>Opens after</span><p>Pre‑start compliance complete</p></div>
+    <div><span>Releases</span><p>Crew mobilisation</p></div>
+    <div><span>Motto</span><p>Job To Be Done</p></div>
+  </div>
+
+  <div class="form">
+    <h3>Header — fill before the crew arrives</h3>
+    <div class="rows">
+      <div><label>Job no.</label><div class="f"></div></div>
+      <div><label>Date</label><div class="f"></div></div>
+      <div><label>Site + gate/access</label><div class="f"></div></div>
+      <div><label>Start on site</label><div class="f"></div></div>
+      <div><label>Crew on site</label><div class="f"></div></div>
+      <div><label>Weather forecast</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="form">
+    <h3>The five stages</h3>
+
+    <div class="stage">
+      <h4><em>A</em><span>Prep — clear and prove the ground</span><span class="lead">Lead: Mambo</span></h4>
+      <ul class="ck">
+        <li>Site cleared along every path a truck, pump or bin truck will travel</li>
+        <li>Subgrade / road base spread and plate‑compacted in layers of 100–150 mm, not one deep lift
+          <small>Wet lightly first — bone‑dry base will not compact no matter how many passes. Squeeze test: holds shape, no water drips.</small></li>
+        <li>Edges and corners compacted by hand rammer where the plate cannot reach</li>
+        <li>Falls checked — water runs away from doors and walls, never towards them</li>
+        <li>Services risers set to final level, capped, protected</li>
+        <li>Formwork set, braced, string line and levels checked</li>
+        <li>Survey pegs and markers identified and protected</li>
+        <li>Materials on site: <div class="f sm"></div></li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h4><em>B</em><span>Set‑out — against the drawing, not memory</span><span class="lead">Lead: Mambo</span></h4>
+      <ul class="ck">
+        <li>Correct drawing issue on site, in hand, and it matches the job card</li>
+        <li>Dimensions set out and checked against the plan — two people, twice</li>
+        <li>Thickenings, steps, pier positions and gate footings marked</li>
+        <li>Finished level marked at each corner and referenced to a fixed datum</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h4><em>C</em><span>Reo &amp; services — the part nobody can inspect afterwards</span><span class="lead">Lead: Michael</span></h4>
+      <ul class="ck">
+        <li>Mesh grade as specified · laps to the drawing · supported on chairs, not lying on the membrane</li>
+        <li>Cover maintained top, bottom and edges — measured, not judged by eye</li>
+        <li>Corner bars, trench laps and pier bars in as detailed</li>
+        <li>Vapour barrier / membrane lapped, taped, undamaged</li>
+        <li>Conduits and pipework in place, sleeved, and photographed before cover</li>
+        <li class="hold">Engineer / certifier inspection booked and passed <span class="who">Hold point</span></li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h4><em>D</em><span>Pour day — the boom earns the money</span><span class="lead">Lead: Michael</span></h4>
+      <ul class="ck">
+        <li>Pump position set, ground firm, pads under every outrigger, clear of retaining walls</li>
+        <li>Truck standing position marked so drivers can see it from the street</li>
+        <li>Hand signals agreed · one person directs the boom · everyone knows who</li>
+        <li>Pour sequence and finishing order agreed before the first truck</li>
+        <li>Vibration of edges, beams and ribs — not just screeding the top</li>
+        <li>Docket photographed every single load</li>
+        <li>Washout done at the agreed contained point</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <h4><em>E</em><span>Finish, cure &amp; clean — what the owner actually sees</span><span class="lead">Lead: Mambo</span></h4>
+      <ul class="ck">
+        <li>Finish as specified · edges tooled · joints cut in time</li>
+        <li>Curing applied or covered as planned — write down what was used</li>
+        <li>Barriers up so nobody drives or walks on it</li>
+        <li>Site swept — ours and the neighbour's side</li>
+        <li>Tools counted back in <small>Every item found within 30 seconds tomorrow, or the system is not working.</small></li>
+        <li>Finished photos taken before anyone leaves</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="form">
+    <h3>Actuals — write these on site, not from memory afterwards</h3>
+    <div class="rows">
+      <div><label>Crew start / finish</label><div class="f"></div></div>
+      <div><label>Total labour hours</label><div class="f"></div></div>
+      <div><label>Pump on site / off site</label><div class="f"></div></div>
+      <div><label>Actual pumping time</label><div class="f"></div></div>
+      <div><label>Time lost waiting on trucks</label><div class="f"></div></div>
+      <div><label>Time lost looking for tools or asking questions</label><div class="f"></div></div>
+      <div><label>Concrete ordered / placed / returned</label><div class="f"></div></div>
+      <div><label>Anything done outside scope</label><div class="f"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <div class="sh"><div class="num">05</div><div class="tt">
+    <h2>ITP — hold points before the pour</h2>
+    <div class="meta">Doc ITP · Inspection &amp; Test Plan · Signed at the gate, not afterwards</div></div></div>
+  <p class="lede">A hold point is a line the job cannot cross until someone signs it. Once concrete covers
+  the steel, nothing on this page can be checked again — which is exactly why it is checked now.</p>
+
+  <div class="gate">
+    <div><span>Opens after</span><p>Reo and services complete</p></div>
+    <div><span>Releases</span><p>The concrete order</p></div>
+    <div class="stop"><span>If any line fails</span><p>Do not order. Fix, re‑check, then order.</p></div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:26px">#</th><th>Check</th><th style="width:150px">Acceptance</th><th style="width:74px">Pass</th><th style="width:96px">Signed</th></tr></thead>
+      <tbody>
+        <tr><td class="pre">1</td><td class="pre">Drawing issue on site matches the Job Card</td><td class="pre">Issue letter matches</td><td></td><td></td></tr>
+        <tr><td class="pre">2</td><td class="pre">Subgrade compacted, level, no soft spots</td><td class="pre">To spec, layers</td><td></td><td></td></tr>
+        <tr><td class="pre">3</td><td class="pre">Excavation depths and widths to plan</td><td class="pre">± tolerance on plan</td><td></td><td></td></tr>
+        <tr><td class="pre">4</td><td class="pre">Pier depths founded on firm ground, bases clean</td><td class="pre">Engineer note</td><td></td><td></td></tr>
+        <tr><td class="pre">5</td><td class="pre">Membrane laid, lapped, taped, undamaged</td><td class="pre">To spec</td><td></td><td></td></tr>
+        <tr><td class="pre">6</td><td class="pre">Mesh grade correct and laps as detailed</td><td class="pre">Per drawing</td><td></td><td></td></tr>
+        <tr><td class="pre">7</td><td class="pre">All steel supported and tied — none resting on membrane</td><td class="pre">Chairs at spacing</td><td></td><td></td></tr>
+        <tr><td class="pre">8</td><td class="pre">Cover measured top / bottom / edge</td><td class="pre">Per drawing (mm)</td><td></td><td></td></tr>
+        <tr><td class="pre">9</td><td class="pre">Corner bars and trench laps in place</td><td class="pre">Per detail</td><td></td><td></td></tr>
+        <tr><td class="pre">10</td><td class="pre">Extra bars over internal piers, one under and one over mesh</td><td class="pre">Per detail</td><td></td><td></td></tr>
+        <tr><td class="pre">11</td><td class="pre">Formwork braced, levels and falls confirmed</td><td class="pre">String line</td><td></td><td></td></tr>
+        <tr><td class="pre">12</td><td class="pre">Services, conduits, risers set and protected</td><td class="pre">Photographed</td><td></td><td></td></tr>
+        <tr><td class="pre">13</td><td class="pre">Engineer / certifier inspection passed</td><td class="pre">Written or emailed</td><td></td><td></td></tr>
+        <tr><td class="pre">14</td><td class="pre">Weather checked — pour and cure window acceptable</td><td class="pre">Forecast printed</td><td></td><td></td></tr>
+        <tr><td class="pre">15</td><td class="pre">Pump position, access and washout confirmed</td><td class="pre">Operator agrees</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sign">
+    <div><div class="line"></div><div class="cap">Checked by — name &amp; date</div></div>
+    <div><div class="line"></div><div class="cap">Released to pour — name &amp; date</div></div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <div class="sh"><div class="num">06</div><div class="tt">
+    <h2>Pour Card</h2>
+    <div class="meta">Doc PC · One card per pour · Filled on the day, on site</div></div></div>
+  <p class="lede">What was ordered, what turned up, what went in, and how long it all took. This card is
+  where the estimate meets reality — and it is the only honest source for pricing the next job.</p>
+
+  <div class="form">
+    <h3>The order</h3>
+    <div class="rows">
+      <div><label>Supplier + plant</label><div class="f"></div></div>
+      <div><label>Account the concrete is on</label><div class="f"></div></div>
+      <div><label>Supplier order / PO no.</label><div class="f"></div></div>
+      <div><label>Grade / MPa</label><div class="f"></div></div>
+      <div><label>Slump</label><div class="f"></div></div>
+      <div><label>Aggregate / additives</label><div class="f"></div></div>
+      <div><label>Volume ordered m³</label><div class="f"></div></div>
+      <div><label>Loads booked / spacing</label><div class="f"></div></div>
+      <div><label>First truck booked for</label><div class="f"></div></div>
+      <div><label>Ordered by / when</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="form">
+    <h3>Placement</h3>
+    <div class="rows">
+      <div><label>Method</label><div class="f"></div></div>
+      <div><label>Pump / boom size</label><div class="f"></div></div>
+      <div><label>Operator</label><div class="f"></div></div>
+      <div><label>Set‑up position</label><div class="f"></div></div>
+      <div><label>Finish specified</label><div class="f"></div></div>
+      <div><label>Curing method used</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="form">
+    <h3>Timing — the numbers that set the price</h3>
+    <div class="rows">
+      <div><label>Pump arrived</label><div class="f"></div></div>
+      <div><label>Boom set up, ready</label><div class="f"></div></div>
+      <div><label>First m³ placed</label><div class="f"></div></div>
+      <div><label>Last m³ placed</label><div class="f"></div></div>
+      <div><label>Washout finished</label><div class="f"></div></div>
+      <div><label>Boom packed, off site</label><div class="f"></div></div>
+      <div><label>Total time on site</label><div class="f"></div></div>
+      <div><label>Actual pumping time</label><div class="f"></div></div>
+      <div><label>Pumping ÷ total on site</label><div class="f"></div></div>
+      <div><label>Travel to next job</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="note"><p><strong>Watch the last ratio.</strong> Pumping time divided by total time on site is
+  the number that decides whether the pump makes money. When it drops, the cause is almost never the pump —
+  it is truck spacing, access, or a crew that was not ready. All three are things we control.</p></div>
+
+  <div class="form">
+    <h3>Weather</h3>
+    <div class="rows">
+      <div><label>Temperature</label><div class="f"></div></div>
+      <div><label>Wind</label><div class="f"></div></div>
+      <div><label>Rain during / after</label><div class="f"></div></div>
+      <div><label>Action taken</label><div class="f"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="s7">
+  <div class="sh"><div class="num">07</div><div class="tt">
+    <h2>Delivery docket log</h2>
+    <div class="meta">Doc DL · One line per load · Photograph every docket</div></div></div>
+  <p class="lede">The docket is the only document that proves how much concrete was placed, what mix it was,
+  what came back, and who signed for it. Five seconds per truck. It is the cheapest insurance on the job.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:30px">Ld</th><th style="width:104px">Docket no.</th><th style="width:66px">Time</th>
+        <th style="width:60px">m³</th><th style="width:74px">Running</th><th style="width:78px">Returned</th>
+        <th style="width:70px">Mix</th><th style="width:56px">Slump</th><th style="width:56px">Photo</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="pre">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">9</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">TOT</td><td class="pre">Placed</td><td></td><td></td><td class="pre">Returned</td><td></td><td class="pre">Ordered</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><p><strong>If a load is returned, write down why on the same line, the same day.</strong>
+  Over‑ordered, wrong mix, access failure, or the client sent it back — those are four different
+  conversations and four different people paying. A week later nobody remembers which one it was.</p></div>
+</section>
+
+<!-- 08 -->
+<section id="s8">
+  <div class="sh"><div class="num">08</div><div class="tt">
+    <h2>Variation register</h2>
+    <div class="meta">Doc VR · Signed before the work, never after</div></div></div>
+  <p class="lede">Anything not written in §2. A variation done on a handshake is a gift, and a variation
+  invoiced afterwards is an argument. Written, priced, signed, then built.</p>
+
+  <div class="gate">
+    <div><span>Trigger</span><p>Anyone asks for anything not in §2</p></div>
+    <div><span>Sequence</span><p>Price → issue → sign → build → invoice</p></div>
+    <div class="stop"><span>Never</span><p>Build → invoice → hope</p></div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:52px">No.</th><th style="width:86px">Date</th><th>Description of change</th>
+        <th style="width:96px">Reason</th><th style="width:90px">Price ex GST</th><th style="width:84px">Days added</th>
+        <th style="width:96px">Client signed</th></tr></thead>
+      <tbody>
+        <tr><td class="pre">V‑01</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">V‑02</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">V‑03</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">V‑04</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">V‑05</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">V‑06</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="form">
+    <h3>Revised contract position</h3>
+    <div class="rows">
+      <div><label>Original contract ex GST</label><div class="f"></div></div>
+      <div><label>Variations total ex GST</label><div class="f"></div></div>
+      <div><label>Revised total ex GST</label><div class="f"></div></div>
+      <div><label>GST</label><div class="f"></div></div>
+      <div><label>Revised total inc GST</label><div class="f"></div></div>
+      <div><label>Revised completion date</label><div class="f"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="s9">
+  <div class="sh"><div class="num">09</div><div class="tt">
+    <h2>Site diary &amp; delay log</h2>
+    <div class="meta">Doc SD · One line a day · Written the same day</div></div></div>
+  <p class="lede">Delay costs money and delay is always disputed. A diary written on the day is evidence;
+  a diary reconstructed a month later is an opinion. Weather, waiting, and who was standing around.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th style="width:80px">Date</th><th style="width:96px">Weather</th><th style="width:56px">Crew</th>
+        <th>Work done</th><th style="width:150px">Delay &amp; cause</th><th style="width:72px">Hrs lost</th><th style="width:76px">Notified?</th></tr></thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><p><strong>"Notified?" is the column that pays.</strong> A delay you told the builder about
+  in writing on the day is claimable. The same delay, mentioned three weeks later, is your problem.</p></div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <div class="sh"><div class="num">10</div><div class="tt">
+    <h2>Handover &amp; sign‑off</h2>
+    <div class="meta">Doc HO · The last thing done on site</div></div></div>
+  <p class="lede">The owner will walk this slab every evening for the rest of their life. Hand it over the
+  way you would want yours handed to you — and get it signed while everyone is standing on it and happy.</p>
+
+  <div class="form">
+    <h3>Before you leave</h3>
+    <ul class="ck">
+      <li>Finished surface photographed — wide, then close, in daylight</li>
+      <li>Levels and falls confirmed against the drawing</li>
+      <li>Joints cut, edges tooled, no visible defects</li>
+      <li>Curing in place and the client told how long to stay off it</li>
+      <li>Site and street swept — including the neighbour's frontage</li>
+      <li>All plant, formwork, offcuts and bins removed</li>
+      <li>Washout point cleaned, nothing entered stormwater</li>
+      <li>All dockets photographed and filed in §7</li>
+      <li>As‑built notes and photos filed to the job folder</li>
+      <li>Any defects or client comments written down here, not just discussed</li>
+    </ul>
+  </div>
+
+  <div class="form">
+    <h3>Client comments / agreed follow‑up</h3>
+    <div class="rows" style="grid-template-columns:1fr">
+      <div><div class="f"></div><div class="f"></div><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="sign">
+    <div><div class="line"></div><div class="cap">M‑Infinity 888 — name, signature &amp; date</div></div>
+    <div><div class="line"></div><div class="cap">Client / builder — name, signature &amp; date</div></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="sh"><div class="num">11</div><div class="tt">
+    <h2>Cost close‑out</h2>
+    <div class="meta">Doc CC · Done within 7 days of handover · Owner: Mambo</div></div></div>
+  <p class="lede">Quoted against actual, line by line. This is the only page that turns a finished job into
+  a better price on the next one. A job that is never closed out is a lesson that was paid for and thrown away.</p>
+
+  <div class="gate">
+    <div><span>Opens after</span><p>Handover signed</p></div>
+    <div><span>Releases</span><p>The next quote's rates</p></div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Cost line</th><th style="width:104px">Quoted</th><th style="width:104px">Actual</th>
+        <th style="width:104px">Difference</th><th style="width:190px">Why</th></tr></thead>
+      <tbody>
+        <tr><td class="pre">Concrete supply</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Reinforcement</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Formwork &amp; consumables</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Pump — own boom</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Pump / plant hired in</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Labour</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Subcontractors</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Excavation &amp; cartage</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Skip bin &amp; disposal</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Fuel &amp; travel</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">Rework / concrete returned</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="pre">TOTAL COST</td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="form">
+    <h3>Result</h3>
+    <div class="rows">
+      <div><label>Revenue inc variations ex GST</label><div class="f"></div></div>
+      <div><label>Total cost</label><div class="f"></div></div>
+      <div><label>Gross profit $</label><div class="f"></div></div>
+      <div><label>Gross margin %</label><div class="f"></div></div>
+      <div><label>Area placed m²</label><div class="f"></div></div>
+      <div><label>Revenue per m²</label><div class="f"></div></div>
+      <div><label>Volume placed m³</label><div class="f"></div></div>
+      <div><label>Cost per m³ placed</label><div class="f"></div></div>
+    </div>
+  </div>
+
+  <div class="form">
+    <h3>Three questions — answer them in writing</h3>
+    <ul class="ck">
+      <li>What cost more than quoted, and would it cost more again on the next job like this?
+        <small class="ruled"></small></li>
+      <li>What did we do this time that we should make standard?
+        <small class="ruled"></small></li>
+      <li>What rate needs to change before we quote the next one?
+        <small class="ruled"></small></li>
+    </ul>
+  </div>
+
+  <div class="sign">
+    <div><div class="line"></div><div class="cap">Closed out by — name &amp; date</div></div>
+    <div><div class="line"></div><div class="cap">Rates updated in the quote template — date</div></div>
+  </div>
+</section>
+
+<footer>
+  M‑INFINITY 888 PTY LTD · ABN 13 681 609 192 · QBCC 728980 · Concrete &amp; boom pump hire · Brisbane QLD<br>
+  Job File v1.0 · Compliance items are prompts to check, not legal advice — confirm current QBCC requirements for each contract.<br>
+  Build to the engineer's plan only. The drawing on site always governs.
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var map = {};
+  links.forEach(function(a){ var el = document.querySelector(a.getAttribute('href')); if(el) map[el.id] = a; });
+  var sections = Object.keys(map).map(function(id){ return document.getElementById(id); });
+  function mark(id){ links.forEach(function(a){ a.classList.remove('on'); }); if(map[id]) map[id].classList.add('on'); }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) mark(e.target.id); });
+    }, {rootMargin:'0px 0px -72% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+  mark('s0');
+})();
+</script>
+
+</body></html>
